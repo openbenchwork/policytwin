@@ -1,0 +1,21 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d07-disallow-capabilities-strict-workload-replicationcontroller-miss-legacy
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: disallow-capabilities-strict
+  rule: autogen-require-drop-all
+  resources:
+  - workload-replicationcontroller-missing-probes
+  kind: ReplicationController
+  result: fail
+- policy: disallow-capabilities-strict
+  rule: autogen-adding-capabilities-strict
+  resources:
+  - workload-replicationcontroller-missing-probes
+  kind: ReplicationController
+  result: pass

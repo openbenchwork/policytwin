@@ -1,0 +1,21 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d08-check-ingress-nginx-controller-version-and-annotation-policy-ini-legacy
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: check-ingress-nginx-controller-version-and-annotation-policy
+  rule: ensure-ingress-nginx-controller-version-pattern
+  resources:
+  - init-privileged
+  kind: Pod
+  result: fail
+- policy: check-ingress-nginx-controller-version-and-annotation-policy
+  rule: deny-lower-ingress-nginx-controller-versions
+  resources:
+  - init-privileged
+  kind: Pod
+  result: pass

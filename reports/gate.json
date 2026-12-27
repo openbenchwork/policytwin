@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "criteria": [
+    {
+      "id": "S1",
+      "description": "Pins real Kyverno 1.19 legacy CLI and a real 1.20+ CEL-capable CLI (release binaries under ignored .runtime, versions recorded) and evaluates validation rules locally offline.",
+      "threshold": "legacy version 1.19.x and CEL version >=1.20.x; actual binary sha256 and version match recorded pins; offline evaluations recorded (>0 pairs, >0 resources)",
+      "observed": {
+        "legacy_version": "1.19.2",
+        "cel_version": "1.20.0",
+        "legacy_sha_matches_record": true,
+        "cel_sha_matches_record": true,
+        "legacy_version_matches_record": true,
+        "cel_version_matches_record": true,
+        "archive_sha256_verified": {
+          "legacy": true,
+          "cel": true
+        },
+        "offline_pairs_both_ok": 133,
+        "offline_resources_generated": 4254
+      },
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "description": "Generates boundary resources from policy match blocks/field paths (missing fields, boundary values, init containers, workload kinds) for >=40 public/corpus policy pairs; evaluates both legacy and CEL forms.",
+      "threshold": ">=40 pairs evaluated with both forms OK; >=40 pairs include each of missing_fields, boundary_values, init_containers, workload_kinds (and >=40 pairs with all four categories)",
+      "observed": {
+        "pairs_both_forms_ok": 133,
+        "pairs_with_resources": 133,
+        "pairs_with_extracted_paths": 128,
+        "pairs_with_category": {
+          "missing_fields": 133,
+          "boundary_values": 112,
+          "init_containers": 99,
+          "workload_kinds": 92
+        },
+        "pairs_with_all_four_categories": 92,
+        "pairs_total": 134,
+        "total_resources": 4254
+      },
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "description": "Rediscovers the cited AppArmor decision difference and missing-field error where reproducible (honestly state actual), and finds >=5 concrete minimized decision differences across real public policy pairs, each repeated 2/2 with pinned CLIs.",
+      "threshold": "AppArmor cited difference reproduced and CEL missing-field error reproduced (2/2 consistent); >=5 minimized differences across >=5 distinct public pairs, each 2/2 consistent and preserving the difference",
+      "observed": {
+        "apparmor_reproduced": true,
+        "apparmor_observed": "legacy=allow cel=deny cel_statuses=['fail']",
+        "missing_field_reproduced": true,
+        "missing_field_observed": "legacy=allow cel=error cel_statuses=['error']",
+        "minimized_differences_verified": 14,
+        "distinct_public_pairs": [
+          "gs-disallow-capabilities-strict",
+          "gs-disallow-privilege-escalation",
+          "gs-restrict-apparmor-profiles",
+          "kp-check-ingress-nginx-controller-version-and-annotation-policy",
+          "kp-disallow-latest-tag",
+          "kp-ensure-readonly-hostpath",
+          "kp-require-pod-probes",
+          "kp-require-ro-rootfs",
+          "kp-restrict-seccomp-strict",
+          "kp-validate-probes"
+        ],
+        "invalid_diff_ids": [],
+        "all_repetitions_consistent": true
+      },
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "description": "Emits kyverno test-compatible cases/minimal YAML repros, CLI + checked-in JSON/CSV/Markdown reports + tests.",
+      "threshold": ">=5 exported cases with resource + legacy/CEL kyverno test files, all pass live kyverno test with pinned CLIs; all JSON/CSV/Markdown reports present; CLI --help works; >=15 tests in tests/",
+      "observed": {
+        "exported_cases": 14,
+        "case_files_present": true,
+        "legacy_kyverno_test_passed": 14,
+        "cel_kyverno_test_passed": 14,
+        "reports_present": {
+          "tool_versions.json": true,
+          "coverage.json": true,
+          "evaluation.json": true,
+          "cited_findings.json": true,
+          "diffs.json": true,
+          "diffs.csv": true,
+          "pairs.csv": true,
+          "findings.md": true,
+          "prior_art_check.json": true
+        },
+        "cli_help_ok": true,
+        "tests_count": 39
+      },
+      "passed": true
+    }
+  ],
+  "kill_criteria": [
+    {
+      "id": "K1",
+      "description": "Fewer than 3 real decision differences across 50 policy pairs.",
+      "observed": {
+        "pairs_both_forms_ok": 133,
+        "reproducible_minimized_differences": 14,
+        "raw_pairs_with_differences": 62,
+        "raw_difference_observations": 385
+      },
+      "triggered": false
+    },
+    {
+      "id": "K2",
+      "description": "Pinned CLIs cannot evaluate both forms.",
+      "observed": {
+        "legacy_version_ok": true,
+        "cel_version_ok": true,
+        "legacy_pairs_ok": 133,
+        "cel_pairs_ok": 134,
+        "both_forms_ok": 133,
+        "legacy_sha_matches_record": true,
+        "cel_sha_matches_record": true
+      },
+      "triggered": false
+    },
+    {
+      "id": "K3",
+      "description": "Kyverno ships an equivalent tool (documented).",
+      "observed": {
+        "equivalent_tool_found": false,
+        "documented_surfaces": 3,
+        "conclusion": "Within this bounded search no Kyverno-shipped equivalent differential tool was found; kyverno test is complementary (it runs cases, policytwin generates them)."
+      },
+      "triggered": false
+    }
+  ],
+  "all_success_passed": true,
+  "kill_triggered": false,
+  "gate_passed": true,
+  "evidence": {
+    "eval_counts": {
+      "legacy_ok_pairs": 133,
+      "cel_ok_pairs": 134,
+      "both_ok_pairs": 133,
+      "pairs_total": 134
+    },
+    "pairs_total": 134,
+    "minimized_count": 14
+  }
+}

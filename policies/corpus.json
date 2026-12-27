@@ -1,0 +1,2031 @@
+{
+  "schema": 1,
+  "sources": {
+    "kyverno-policies": {
+      "repo": "https://github.com/kyverno/policies",
+      "ref": "release-1.19",
+      "commit": "693ea0215f96347dbd71203e6d1a824efd12f7c8",
+      "license": "Apache-2.0"
+    },
+    "giantswarm-kyverno-policies": {
+      "repo": "https://github.com/giantswarm/kyverno-policies",
+      "ref": "main",
+      "commit": "36e048aac35e1d6a445c43b6952125f486a2c4d8",
+      "license": "Apache-2.0",
+      "render": "helm template --set policyType=ClusterPolicy|ValidatingPolicy --set podSecurityStandard=restricted"
+    }
+  },
+  "pair_count": 134,
+  "pairs": [
+    {
+      "id": "kp-advanced-restrict-image-registries",
+      "source": "kyverno-policies",
+      "policy_name": "advanced-restrict-image-registries",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/advanced-restrict-image-registries.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/advanced-restrict-image-registries/advanced-restrict-image-registries.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/advanced-restrict-image-registries.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/advanced-restrict-image-registries/advanced-restrict-image-registries.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-allowed-annotations",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-annotations",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/allowed-annotations.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/allowed-annotations/allowed-annotations.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/allowed-annotations.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/allowed-annotations/allowed-annotations.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-allowed-base-images",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-base-images",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/allowed-base-images.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/allowed-base-images/allowed-base-images.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/allowed-base-images.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/allowed-base-images/allowed-base-images.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-allowed-image-repos",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-image-repos",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/allowed-image-repos.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/allowed-image-repos/allowed-image-repos.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/allowed-image-repos.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/allowed-image-repos/allowed-image-repos.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-allowed-podpriorities",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-podpriorities",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/allowed-podpriorities.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/allowed-pod-priorities/allowed-pod-priorities.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/allowed-podpriorities.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/allowed-pod-priorities/allowed-pod-priorities.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-application-prevent-default-project",
+      "source": "kyverno-policies",
+      "policy_name": "application-prevent-default-project",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/application-prevent-default-project.yaml",
+        "source_path": "kyverno/policies@release-1.19:argo/application-prevent-default-project/application-prevent-default-project.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/application-prevent-default-project.yaml",
+        "source_path": "kyverno/policies@release-1.19:argo-vpol/application-prevent-default-project/application-prevent-default-project.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-block-cluster-admin-from-ns",
+      "source": "kyverno-policies",
+      "policy_name": "block-cluster-admin-from-ns",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/block-cluster-admin-from-ns.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-cluster-admin-from-ns/block-cluster-admin-from-ns.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/block-cluster-admin-from-ns.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-cluster-admin-from-ns/block-cluster-admin-from-ns.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-block-ephemeral-containers",
+      "source": "kyverno-policies",
+      "policy_name": "block-ephemeral-containers",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/block-ephemeral-containers.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-ephemeral-containers/block-ephemeral-containers.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/block-ephemeral-containers.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-ephemeral-containers/block-ephemeral-containers.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-block-images-with-volumes",
+      "source": "kyverno-policies",
+      "policy_name": "block-images-with-volumes",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/block-images-with-volumes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-images-with-volumes/block-images-with-volumes.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/block-images-with-volumes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-images-with-volumes/block-images-with-volumes.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-block-large-images",
+      "source": "kyverno-policies",
+      "policy_name": "block-large-images",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/block-large-images.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-large-images/block-large-images.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/block-large-images.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-large-images/block-large-images.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-block-stale-images",
+      "source": "kyverno-policies",
+      "policy_name": "block-stale-images",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/block-stale-images.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-stale-images/block-stale-images.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/block-stale-images.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-stale-images/block-stale-images.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-block-updates-deletes",
+      "source": "kyverno-policies",
+      "policy_name": "block-updates-deletes",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/block-updates-deletes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-updates-deletes/block-updates-deletes.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/block-updates-deletes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-updates-deletes/block-updates-deletes.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-deprecated-apis",
+      "source": "kyverno-policies",
+      "policy_name": "check-deprecated-apis",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-deprecated-apis.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/check-deprecated-apis/check-deprecated-apis.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-deprecated-apis.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/check-deprecated-apis/check-deprecated-apis.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-env-vars",
+      "source": "kyverno-policies",
+      "policy_name": "check-env-vars",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-env-vars.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-env-vars/check-env-vars.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-env-vars.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-env-vars/check-env-vars.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-hpa-exists",
+      "source": "kyverno-policies",
+      "policy_name": "check-hpa-exists",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-hpa-exists.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-hpa-exists/check-hpa-exists.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-hpa-exists.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-hpa-exists/check-hpa-exists.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-ingress-nginx-controller-version-and-annotation-policy",
+      "source": "kyverno-policies",
+      "policy_name": "check-ingress-nginx-controller-version-and-annotation-policy",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-ingress-nginx-controller-version-and-annotation-policy.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-ingress-nginx-controller-version-and-annotation-policy/check-ingress-nginx-controller-version-and-annotation-policy.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-ingress-nginx-controller-version-and-annotation-policy.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-ingress-nginx-controller-version-and-annotation-policy/check-ingress-nginx-controller-version-and-annotation-policy.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-kernel",
+      "source": "kyverno-policies",
+      "policy_name": "check-kernel",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-kernel.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-node-for-cve-2022-0185/check-node-for-cve-2022-0185.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-kernel.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-node-for-cve-2022-0185/check-node-for-cve-2022-0185.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-nvidia-gpus",
+      "source": "kyverno-policies",
+      "policy_name": "check-nvidia-gpus",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-nvidia-gpus.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-nvidia-gpu/check-nvidia-gpu.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-nvidia-gpus.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-nvidia-gpu/check-nvidia-gpu.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-sa",
+      "source": "kyverno-policies",
+      "policy_name": "check-sa",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-sa.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-serviceaccount/check-serviceaccount.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-sa.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-serviceaccount/check-serviceaccount.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-serviceaccount-secrets",
+      "source": "kyverno-policies",
+      "policy_name": "check-serviceaccount-secrets",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-serviceaccount-secrets.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-serviceaccount-secrets/check-serviceaccount-secrets.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-serviceaccount-secrets.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-serviceaccount-secrets/check-serviceaccount-secrets.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-check-subjectaccessreview",
+      "source": "kyverno-policies",
+      "policy_name": "check-subjectaccessreview",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/check-subjectaccessreview.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/check-subjectaccessreview/check-subjectaccessreview.yaml",
+        "api_version": "kyverno.io/v2beta1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/check-subjectaccessreview.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/check-subjectaccessreview/check-subjectaccessreview.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deny-commands-in-exec-probe",
+      "source": "kyverno-policies",
+      "policy_name": "deny-commands-in-exec-probe",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deny-commands-in-exec-probe.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/deny-commands-in-exec-probe/deny-commands-in-exec-probe.yaml",
+        "api_version": "kyverno.io/v2beta1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deny-commands-in-exec-probe.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/deny-commands-in-exec-probe/deny-commands-in-exec-probe.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deny-exec-by-namespace-label",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-namespace-label",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deny-exec-by-namespace-label.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-pod-exec-by-namespace-label/block-pod-exec-by-namespace-label.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deny-exec-by-namespace-label.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-pod-exec-by-namespace-label/block-pod-exec-by-namespace-label.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deny-exec-by-namespace-name",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-namespace-name",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deny-exec-by-namespace-name.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-pod-exec-by-namespace/block-pod-exec-by-namespace.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deny-exec-by-namespace-name.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-pod-exec-by-namespace/block-pod-exec-by-namespace.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deny-exec-by-pod-and-container",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-pod-and-container",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deny-exec-by-pod-and-container.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-pod-exec-by-pod-and-container/block-pod-exec-by-pod-and-container.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deny-exec-by-pod-and-container.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-pod-exec-by-pod-and-container/block-pod-exec-by-pod-and-container.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deny-exec-by-pod-label",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-pod-label",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deny-exec-by-pod-label.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-pod-exec-by-pod-label/block-pod-exec-by-pod-label.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deny-exec-by-pod-label.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-pod-exec-by-pod-label/block-pod-exec-by-pod-label.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deny-exec-by-pod-name",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-pod-name",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deny-exec-by-pod-name.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/block-pod-exec-by-pod-name/block-pod-exec-by-pod-name.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deny-exec-by-pod-name.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/block-pod-exec-by-pod-name/block-pod-exec-by-pod-name.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deny-secret-service-account-token-type",
+      "source": "kyverno-policies",
+      "policy_name": "deny-secret-service-account-token-type",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deny-secret-service-account-token-type.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/deny-secret-service-account-token-type/deny-secret-service-account-token-type.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deny-secret-service-account-token-type.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/deny-secret-service-account-token-type/deny-secret-service-account-token-type.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-deployment-has-multiple-replicas",
+      "source": "kyverno-policies",
+      "policy_name": "deployment-has-multiple-replicas",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/deployment-has-multiple-replicas.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-deployments-have-multiple-replicas/require-deployments-have-multiple-replicas.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/deployment-has-multiple-replicas.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-deployments-have-multiple-replicas/require-deployments-have-multiple-replicas.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-capabilities",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-capabilities",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-capabilities.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-capabilities/disallow-capabilities.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-capabilities.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-capabilities/disallow-capabilities.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-capabilities-strict",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-capabilities-strict",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-capabilities-strict.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/restricted/disallow-capabilities-strict/disallow-capabilities-strict.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-capabilities-strict.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/restricted/disallow-capabilities-strict/disallow-capabilities-strict.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-container-sock-mounts",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-container-sock-mounts",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-container-sock-mounts.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/disallow-cri-sock-mount/disallow-cri-sock-mount.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-container-sock-mounts.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/disallow-cri-sock-mount/disallow-cri-sock-mount.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-default-namespace",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-default-namespace",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-default-namespace.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/disallow-default-namespace/disallow-default-namespace.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-default-namespace.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/disallow-default-namespace/disallow-default-namespace.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-empty-ingress-host",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-empty-ingress-host",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-empty-ingress-host.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/disallow-empty-ingress-host/disallow-empty-ingress-host.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-empty-ingress-host.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/disallow-empty-ingress-host/disallow-empty-ingress-host.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-helm-tiller",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-helm-tiller",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-helm-tiller.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/disallow-helm-tiller/disallow-helm-tiller.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-helm-tiller.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/disallow-helm-tiller/disallow-helm-tiller.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-host-namespaces",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-namespaces",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-host-namespaces.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-host-namespaces/disallow-host-namespaces.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-host-namespaces.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-host-namespaces/disallow-host-namespaces.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-host-path",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-path",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-host-path.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-host-path/disallow-host-path.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-host-path.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-host-path/disallow-host-path.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-host-ports",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-ports",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-host-ports.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-host-ports/disallow-host-ports.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-host-ports.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-host-ports/disallow-host-ports.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-host-process",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-process",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-host-process.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-host-process/disallow-host-process.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-host-process.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-host-process/disallow-host-process.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-latest-tag",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-latest-tag",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-latest-tag.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/disallow-latest-tag/disallow-latest-tag.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-latest-tag.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/disallow-latest-tag/disallow-latest-tag.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-privilege-escalation",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-privilege-escalation",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-privilege-escalation.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/restricted/disallow-privilege-escalation/disallow-privilege-escalation.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-privilege-escalation.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/restricted/disallow-privilege-escalation/disallow-privilege-escalation.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-privileged-containers",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-privileged-containers",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-privileged-containers.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-privileged-containers/disallow-privileged-containers.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-privileged-containers.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-privileged-containers/disallow-privileged-containers.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-proc-mount",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-proc-mount",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-proc-mount.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-proc-mount/disallow-proc-mount.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-proc-mount.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-proc-mount/disallow-proc-mount.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-disallow-selinux",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-selinux",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/disallow-selinux.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/disallow-selinux/disallow-selinux.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/disallow-selinux.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/disallow-selinux/disallow-selinux.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-docker-socket-check",
+      "source": "kyverno-policies",
+      "policy_name": "docker-socket-check",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/docker-socket-check.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/docker-socket-requires-label/docker-socket-requires-label.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/docker-socket-check.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/docker-socket-requires-label/docker-socket-requires-label.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-drop-all-capabilities",
+      "source": "kyverno-policies",
+      "policy_name": "drop-all-capabilities",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/drop-all-capabilities.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/require-drop-all/require-drop-all.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/drop-all-capabilities.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-drop-all/require-drop-all.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-drop-cap-net-raw",
+      "source": "kyverno-policies",
+      "policy_name": "drop-cap-net-raw",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/drop-cap-net-raw.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/require-drop-cap-net-raw/require-drop-cap-net-raw.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/drop-cap-net-raw.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-drop-cap-net-raw/require-drop-cap-net-raw.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-ensure-readonly-hostpath",
+      "source": "kyverno-policies",
+      "policy_name": "ensure-readonly-hostpath",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/ensure-readonly-hostpath.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/ensure-readonly-hostpath/ensure-readonly-hostpath.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/ensure-readonly-hostpath.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/ensure-readonly-hostpath/ensure-readonly-hostpath.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-exclude-namespaces-example",
+      "source": "kyverno-policies",
+      "policy_name": "exclude-namespaces-example",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/exclude-namespaces-example.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/exclude-namespaces-dynamically/exclude-namespaces-dynamically.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/exclude-namespaces-example.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/exclude-namespaces-dynamically/exclude-namespaces-dynamically.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-forbid-cpu-limits",
+      "source": "kyverno-policies",
+      "policy_name": "forbid-cpu-limits",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/forbid-cpu-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/forbid-cpu-limits/forbid-cpu-limits.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/forbid-cpu-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/forbid-cpu-limits/forbid-cpu-limits.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-imagepullpolicy-always",
+      "source": "kyverno-policies",
+      "policy_name": "imagepullpolicy-always",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/imagepullpolicy-always.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/imagepullpolicy-always/imagepullpolicy-always.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/imagepullpolicy-always.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/imagepullpolicy-always/imagepullpolicy-always.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-ingress-host-match-tls",
+      "source": "kyverno-policies",
+      "policy_name": "ingress-host-match-tls",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/ingress-host-match-tls.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/ingress-host-match-tls/ingress-host-match-tls.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/ingress-host-match-tls.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/ingress-host-match-tls/ingress-host-match-tls.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-inspect-csr",
+      "source": "kyverno-policies",
+      "policy_name": "inspect-csr",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/inspect-csr.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/inspect-csr/inspect-csr.yaml",
+        "api_version": "kyverno.io/v2beta1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/inspect-csr.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/inspect-csr/inspect-csr.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-limit-configmap-for-sa",
+      "source": "kyverno-policies",
+      "policy_name": "limit-configmap-for-sa",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/limit-configmap-for-sa.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/limit-configmap-for-sa/limit-configmap-for-sa.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/limit-configmap-for-sa.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/limit-configmap-for-sa/limit-configmap-for-sa.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-limit-containers-per-pod",
+      "source": "kyverno-policies",
+      "policy_name": "limit-containers-per-pod",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/limit-containers-per-pod.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/limit-containers-per-pod/limit-containers-per-pod.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/limit-containers-per-pod.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/limit-containers-per-pod/limit-containers-per-pod.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-limit-hostpath-type-pv",
+      "source": "kyverno-policies",
+      "policy_name": "limit-hostpath-type-pv",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/limit-hostpath-type-pv.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/limit-hostpath-type-pv/limit-hostpath-type-pv.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/limit-hostpath-type-pv.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/limit-hostpath-type-pv/limit-hostpath-type-pv.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-limit-hostpath-vols",
+      "source": "kyverno-policies",
+      "policy_name": "limit-hostpath-vols",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/limit-hostpath-vols.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/limit-hostpath-vols/limit-hostpath-vols.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/limit-hostpath-vols.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/limit-hostpath-vols/limit-hostpath-vols.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-memory-requests-equal-limits",
+      "source": "kyverno-policies",
+      "policy_name": "memory-requests-equal-limits",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/memory-requests-equal-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/memory-requests-equal-limits/memory-requests-equal-limits.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/memory-requests-equal-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/memory-requests-equal-limits/memory-requests-equal-limits.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-metadata-match-regex",
+      "source": "kyverno-policies",
+      "policy_name": "metadata-match-regex",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/metadata-match-regex.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/metadata-match-regex/metadata-match-regex.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/metadata-match-regex.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/metadata-match-regex/metadata-match-regex.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-no-loadbalancer-service",
+      "source": "kyverno-policies",
+      "policy_name": "no-loadbalancer-service",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/no-loadbalancer-service.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-loadbalancer/restrict-loadbalancer.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/no-loadbalancer-service.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-loadbalancer/restrict-loadbalancer.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-no-localhost-service",
+      "source": "kyverno-policies",
+      "policy_name": "no-localhost-service",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/no-localhost-service.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/disallow-localhost-services/disallow-localhost-services.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/no-localhost-service.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/disallow-localhost-services/disallow-localhost-services.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-no-secrets",
+      "source": "kyverno-policies",
+      "policy_name": "no-secrets",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/no-secrets.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/disallow-all-secrets/disallow-all-secrets.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/no-secrets.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/disallow-all-secrets/disallow-all-secrets.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-pdb-maxunavailable",
+      "source": "kyverno-policies",
+      "policy_name": "pdb-maxunavailable",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/pdb-maxunavailable.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/pdb-maxunavailable/pdb-maxunavailable.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/pdb-maxunavailable.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/pdb-maxunavailable/pdb-maxunavailable.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-pod-lifetime",
+      "source": "kyverno-policies",
+      "policy_name": "pod-lifetime",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/pod-lifetime.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/enforce-pod-duration/enforce-pod-duration.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/pod-lifetime.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/enforce-pod-duration/enforce-pod-duration.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-prevent-bare-pods",
+      "source": "kyverno-policies",
+      "policy_name": "prevent-bare-pods",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/prevent-bare-pods.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/prevent-bare-pods/prevent-bare-pods.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/prevent-bare-pods.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/prevent-bare-pods/prevent-bare-pods.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-prevent-cr8escape",
+      "source": "kyverno-policies",
+      "policy_name": "prevent-cr8escape",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/prevent-cr8escape.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/prevent-cr8escape/prevent-cr8escape.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/prevent-cr8escape.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/prevent-cr8escape/prevent-cr8escape.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-readwriteonce-pod",
+      "source": "kyverno-policies",
+      "policy_name": "readwriteonce-pod",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/readwriteonce-pod.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/enforce-readwriteonce-pod/enforce-readwriteonce-pod.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/readwriteonce-pod.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/enforce-readwriteonce-pod/enforce-readwriteonce-pod.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-annotations",
+      "source": "kyverno-policies",
+      "policy_name": "require-annotations",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-annotations.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-annotations/require-annotations.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-annotations.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-annotations/require-annotations.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-container-port-names",
+      "source": "kyverno-policies",
+      "policy_name": "require-container-port-names",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-container-port-names.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-container-port-names/require-container-port-names.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-container-port-names.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-container-port-names/require-container-port-names.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-emptydir-requests-and-limits",
+      "source": "kyverno-policies",
+      "policy_name": "require-emptydir-requests-and-limits",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-emptydir-requests-and-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-emptydir-requests-limits/require-emptydir-requests-limits.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-emptydir-requests-and-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-emptydir-requests-limits/require-emptydir-requests-limits.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-image-checksum",
+      "source": "kyverno-policies",
+      "policy_name": "require-image-checksum",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-image-checksum.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-image-checksum/require-image-checksum.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-image-checksum.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-image-checksum/require-image-checksum.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-ingress-https",
+      "source": "kyverno-policies",
+      "policy_name": "require-ingress-https",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-ingress-https.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-ingress-https/require-ingress-https.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-ingress-https.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-ingress-https/require-ingress-https.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-labels",
+      "source": "kyverno-policies",
+      "policy_name": "require-labels",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-labels.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/require-labels/require-labels.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-labels.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-labels/require-labels.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-require-non-root-groups",
+      "source": "kyverno-policies",
+      "policy_name": "require-non-root-groups",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-non-root-groups.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-non-root-groups/require-non-root-groups.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-non-root-groups.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-non-root-groups/require-non-root-groups.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-pod-priorityclassname",
+      "source": "kyverno-policies",
+      "policy_name": "require-pod-priorityclassname",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-pod-priorityclassname.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-pod-priorityclassname/require-pod-priorityclassname.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-pod-priorityclassname.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-pod-priorityclassname/require-pod-priorityclassname.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-pod-probes",
+      "source": "kyverno-policies",
+      "policy_name": "require-pod-probes",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-pod-probes.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/require-probes/require-probes.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-pod-probes.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-probes/require-probes.yaml",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "kp-require-qos-burstable",
+      "source": "kyverno-policies",
+      "policy_name": "require-qos-burstable",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-qos-burstable.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-qos-burstable/require-qos-burstable.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-qos-burstable.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-qos-burstable/require-qos-burstable.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-qos-guaranteed",
+      "source": "kyverno-policies",
+      "policy_name": "require-qos-guaranteed",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-qos-guaranteed.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-qos-guaranteed/require-qos-guaranteed.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-qos-guaranteed.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-qos-guaranteed/require-qos-guaranteed.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-requests-limits",
+      "source": "kyverno-policies",
+      "policy_name": "require-requests-limits",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-requests-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/require-pod-requests-limits/require-pod-requests-limits.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-requests-limits.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-pod-requests-limits/require-pod-requests-limits.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-require-ro-rootfs",
+      "source": "kyverno-policies",
+      "policy_name": "require-ro-rootfs",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-ro-rootfs.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/require-ro-rootfs/require-ro-rootfs.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-ro-rootfs.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-ro-rootfs/require-ro-rootfs.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-require-run-as-non-root-user",
+      "source": "kyverno-policies",
+      "policy_name": "require-run-as-non-root-user",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-run-as-non-root-user.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/restricted/require-run-as-non-root-user/require-run-as-non-root-user.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-run-as-non-root-user.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/restricted/require-run-as-non-root-user/require-run-as-non-root-user.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-run-as-nonroot",
+      "source": "kyverno-policies",
+      "policy_name": "require-run-as-nonroot",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-run-as-nonroot.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/restricted/require-run-as-nonroot/require-run-as-nonroot.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-run-as-nonroot.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/restricted/require-run-as-nonroot/require-run-as-nonroot.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-require-storageclass",
+      "source": "kyverno-policies",
+      "policy_name": "require-storageclass",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/require-storageclass.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/require-storageclass/require-storageclass.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/require-storageclass.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/require-storageclass/require-storageclass.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-annotations",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-annotations",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-annotations.yaml",
+        "source_path": "kyverno/policies@release-1.19:nginx-ingress/restrict-annotations/restrict-annotations.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-annotations.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-annotations/restrict-annotations.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-binding-clusteradmin",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-binding-clusteradmin",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-binding-clusteradmin.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-binding-clusteradmin/restrict-binding-clusteradmin.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-binding-clusteradmin.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-binding-clusteradmin/restrict-binding-clusteradmin.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-binding-system-groups",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-binding-system-groups",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-binding-system-groups.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-binding-system-groups/restrict-binding-system-groups.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-binding-system-groups.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-binding-system-groups/restrict-binding-system-groups.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-clusterrole-nodesproxy",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-clusterrole-nodesproxy",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-clusterrole-nodesproxy.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-clusterrole-nodesproxy/restrict-clusterrole-nodesproxy.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-clusterrole-nodesproxy.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-clusterrole-nodesproxy/restrict-clusterrole-nodesproxy.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-controlplane-scheduling",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-controlplane-scheduling",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-controlplane-scheduling.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-controlplane-scheduling/restrict-controlplane-scheduling.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-controlplane-scheduling.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-controlplane-scheduling/restrict-controlplane-scheduling.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-deprecated-registry",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-deprecated-registry",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-deprecated-registry.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-deprecated-registry/restrict-deprecated-registry.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-deprecated-registry.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-deprecated-registry/restrict-deprecated-registry.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-edit-for-endpoints",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-edit-for-endpoints",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-edit-for-endpoints.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-edit-for-endpoints/restrict-edit-for-endpoints.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-edit-for-endpoints.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-edit-for-endpoints/restrict-edit-for-endpoints.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-external-ips",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-external-ips",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-external-ips.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/restrict-service-external-ips/restrict-service-external-ips.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-external-ips.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/restrict-service-external-ips/restrict-service-external-ips.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-restrict-image-registries",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-image-registries",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-image-registries.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/restrict-image-registries/restrict-image-registries.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-image-registries.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/restrict-image-registries/restrict-image-registries.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-ingress-classes",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-ingress-classes",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-ingress-classes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-ingress-classes/restrict-ingress-classes.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-ingress-classes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-ingress-classes/restrict-ingress-classes.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-ingress-defaultbackend",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-ingress-defaultbackend",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-ingress-defaultbackend.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-ingress-defaultbackend/restrict-ingress-defaultbackend.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-ingress-defaultbackend.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-ingress-defaultbackend/restrict-ingress-defaultbackend.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-ingress-wildcard",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-ingress-wildcard",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-ingress-wildcard.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-ingress-wildcard/restrict-ingress-wildcard.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-ingress-wildcard.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-ingress-wildcard/restrict-ingress-wildcard.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-jobs",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-jobs",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-jobs.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-jobs/restrict-jobs.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-jobs.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-jobs/restrict-jobs.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-networkpolicy-empty-podselector",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-networkpolicy-empty-podselector",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-networkpolicy-empty-podselector.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-networkpolicy-empty-podselector/restrict-networkpolicy-empty-podselector.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-networkpolicy-empty-podselector.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-networkpolicy-empty-podselector/restrict-networkpolicy-empty-podselector.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-node-affinity",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-node-affinity",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-node-affinity.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-node-affinity/restrict-node-affinity.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-node-affinity.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-node-affinity/restrict-node-affinity.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-node-label-creation",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-node-label-creation",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-node-label-creation.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-node-label-creation/restrict-node-label-creation.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-node-label-creation.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-node-label-creation/restrict-node-label-creation.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-nodeport",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-nodeport",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-nodeport.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices/restrict-node-port/restrict-node-port.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-nodeport.yaml",
+        "source_path": "kyverno/policies@release-1.19:best-practices-vpol/restrict-node-port/restrict-node-port.yaml",
+        "api_version": "policies.kyverno.io/v1"
+      }
+    },
+    {
+      "id": "kp-restrict-pod-controller-serviceaccount-updates",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-pod-controller-serviceaccount-updates",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-pod-controller-serviceaccount-updates.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-pod-controller-serviceaccount-updates/restrict-pod-controller-serviceaccount-updates.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-pod-controller-serviceaccount-updates.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-pod-controller-serviceaccount-updates/restrict-pod-controller-serviceaccount-updates.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-sa-automount-sa-token",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-sa-automount-sa-token",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-sa-automount-sa-token.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-sa-automount-sa-token/restrict-sa-automount-sa-token.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-sa-automount-sa-token.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-sa-automount-sa-token/restrict-sa-automount-sa-token.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-seccomp",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-seccomp",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-seccomp.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/restrict-seccomp/restrict-seccomp.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-seccomp.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/restrict-seccomp/restrict-seccomp.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-seccomp-strict",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-seccomp-strict",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-seccomp-strict.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/restricted/restrict-seccomp-strict/restrict-seccomp-strict.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-seccomp-strict.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/restricted/restrict-seccomp-strict/restrict-seccomp-strict.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-secret-role-verbs",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-secret-role-verbs",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-secret-role-verbs.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-secret-role-verbs/restrict-secret-role-verbs.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-secret-role-verbs.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-secret-role-verbs/restrict-secret-role-verbs.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-secrets-by-name",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-secrets-by-name",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-secrets-by-name.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-secrets-by-name/restrict-secrets-by-name.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-secrets-by-name.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-secrets-by-name/restrict-secrets-by-name.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-service-port-range",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-service-port-range",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-service-port-range.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-service-port-range/restrict-service-port-range.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-service-port-range.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-service-port-range/restrict-service-port-range.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-storageclass",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-storageclass",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-storageclass.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-storageclass/restrict-storageclass.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-storageclass.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-storageclass/restrict-storageclass.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-sysctls",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-sysctls",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-sysctls.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/baseline/restrict-sysctls/restrict-sysctls.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-sysctls.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/baseline/restrict-sysctls/restrict-sysctls.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-volume-types",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-volume-types",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-volume-types.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security/restricted/restrict-volume-types/restrict-volume-types.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-volume-types.yaml",
+        "source_path": "kyverno/policies@release-1.19:pod-security-vpol/restricted/restrict-volume-types/restrict-volume-types.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-wildcard-resources",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-wildcard-resources",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-wildcard-resources.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-wildcard-resources/restrict-wildcard-resources.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-wildcard-resources.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-wildcard-resources/restrict-wildcard-resources.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-restrict-wildcard-verbs",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-wildcard-verbs",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/restrict-wildcard-verbs.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-wildcard-verbs/restrict-wildcard-verbs.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/restrict-wildcard-verbs.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-wildcard-verbs/restrict-wildcard-verbs.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-secrets-not-from-env-vars",
+      "source": "kyverno-policies",
+      "policy_name": "secrets-not-from-env-vars",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/secrets-not-from-env-vars.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/disallow-secrets-from-env-vars/disallow-secrets-from-env-vars.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/secrets-not-from-env-vars.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/disallow-secrets-from-env-vars/disallow-secrets-from-env-vars.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-topologyspreadconstraints-policy",
+      "source": "kyverno-policies",
+      "policy_name": "topologyspreadconstraints-policy",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/topologyspreadconstraints-policy.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/topologyspreadconstraints-policy/topologyspreadconstraints-policy.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/topologyspreadconstraints-policy.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/topologyspreadconstraints-policy/topologyspreadconstraints-policy.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-unique-ingress-path",
+      "source": "kyverno-policies",
+      "policy_name": "unique-ingress-path",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/unique-ingress-path.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/unique-ingress-paths/unique-ingress-paths.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/unique-ingress-path.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/unique-ingress-paths/unique-ingress-paths.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-validate-probes",
+      "source": "kyverno-policies",
+      "policy_name": "validate-probes",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/validate-probes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/ensure-probes-different/ensure-probes-different.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/validate-probes.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/ensure-probes-different/ensure-probes-different.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "kp-validate-userid-groupid-fsgroup",
+      "source": "kyverno-policies",
+      "policy_name": "validate-userid-groupid-fsgroup",
+      "legacy": {
+        "path": "policies/kyverno-policies/legacy/validate-userid-groupid-fsgroup.yaml",
+        "source_path": "kyverno/policies@release-1.19:other/restrict-usergroup-fsgroup-id/restrict-usergroup-fsgroup-id.yaml",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/kyverno-policies/cel/validate-userid-groupid-fsgroup.yaml",
+        "source_path": "kyverno/policies@release-1.19:other-vpol/restrict-usergroup-fsgroup-id/restrict-usergroup-fsgroup-id.yaml",
+        "api_version": "policies.kyverno.io/v1alpha1"
+      }
+    },
+    {
+      "id": "gs-disallow-capabilities",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-capabilities",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-capabilities.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-capabilities.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-capabilities-strict",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-capabilities-strict",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-capabilities-strict.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-capabilities-strict.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-host-namespaces",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-namespaces",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-host-namespaces.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-host-namespaces.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-host-path",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-path",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-host-path.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-host-path.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-host-ports",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-ports",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-host-ports.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-host-ports.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-host-process",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-process",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-host-process.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-host-process.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-privilege-escalation",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-privilege-escalation",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-privilege-escalation.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-privilege-escalation.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-privileged-containers",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-privileged-containers",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-privileged-containers.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-privileged-containers.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-proc-mount",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-proc-mount",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-proc-mount.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-proc-mount.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-disallow-selinux",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-selinux",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/disallow-selinux.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/disallow-selinux.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-require-run-as-non-root-user",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "require-run-as-non-root-user",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/require-run-as-non-root-user.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/require-run-as-non-root-user.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-require-run-as-nonroot",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "require-run-as-nonroot",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/require-run-as-nonroot.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/require-run-as-nonroot.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-restrict-apparmor-profiles",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-apparmor-profiles",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/restrict-apparmor-profiles.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/restrict-apparmor-profiles.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-restrict-seccomp",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-seccomp",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/restrict-seccomp.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/restrict-seccomp.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-restrict-seccomp-strict",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-seccomp-strict",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/restrict-seccomp-strict.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/restrict-seccomp-strict.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-restrict-sysctls",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-sysctls",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/restrict-sysctls.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/restrict-sysctls.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    },
+    {
+      "id": "gs-restrict-volume-types",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-volume-types",
+      "legacy": {
+        "path": "policies/giantswarm-kyverno-policies/legacy/restrict-volume-types.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+        "api_version": "kyverno.io/v1"
+      },
+      "cel": {
+        "path": "policies/giantswarm-kyverno-policies/cel/restrict-volume-types.yaml",
+        "source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+        "api_version": "policies.kyverno.io/v1beta1"
+      }
+    }
+  ]
+}

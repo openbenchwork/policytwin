@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "policytwin"
+version = "0.1.0"
+description = "Differential test generator for Kyverno legacy ClusterPolicy vs CEL ValidatingPolicy"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "openbenchwork" }]
+dependencies = ["PyYAML>=6.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+policytwin = "policytwin.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/policytwin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: requires real pinned Kyverno CLI binaries under .runtime/bin",
+]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".runtime", ".venv", "policies", "cases", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

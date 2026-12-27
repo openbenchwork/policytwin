@@ -1,0 +1,12 @@
+.runtime/
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.DS_Store

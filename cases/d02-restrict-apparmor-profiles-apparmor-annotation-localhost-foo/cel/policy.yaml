@@ -1,0 +1,53 @@
+apiVersion: policies.kyverno.io/v1beta1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-apparmor-profiles
+  annotations:
+    policies.kyverno.io/title: Restrict AppArmor Profiles
+    policies.kyverno.io/category: Pod Security Standards (Baseline)
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/subject: Pod
+    kyverno.io/kyverno-version: v1.19.2
+    kyverno.io/kubernetes-version: '>=1.25.0-0'
+    policies.kyverno.io/description: AppArmor profiles should be restricted to allowed values. This policy
+      ensures AppArmor profiles are unset or set to allowed values.
+  labels:
+    app.kubernetes.io/component: kyverno
+    app.kubernetes.io/instance: gs
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kyverno-policies
+    app.kubernetes.io/part-of: kyverno-policies
+    app.kubernetes.io/version: 3.9.2
+    helm.sh/chart: kyverno-policies-3.9.2
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: "(!has(object.metadata) || \n !has(object.metadata.annotations) ||\n object.metadata.annotations.filter(k,\
+      \ k.startsWith('container.apparmor.security.beta.kubernetes.io/')).all(k, \n   object.metadata.annotations[k]\
+      \ in ['', 'runtime/default', 'localhost/*'])) &&\n(!has(object.spec.securityContext) || \n !has(object.spec.securityContext.appArmorProfile)\
+      \ || \n !has(object.spec.securityContext.appArmorProfile.type) || \n object.spec.securityContext.appArmorProfile.type\
+      \ in ['RuntimeDefault', 'Localhost']) &&\n(!has(object.spec.containers) || object.spec.containers.all(c,\
+      \ \n  !has(c.securityContext) || \n  !has(c.securityContext.appArmorProfile) || \n  !has(c.securityContext.appArmorProfile.type)\
+      \ || \n  c.securityContext.appArmorProfile.type in ['RuntimeDefault', 'Localhost'])) &&\n(!has(object.spec.initContainers)\
+      \ || object.spec.initContainers.all(c, \n  !has(c.securityContext) || \n  !has(c.securityContext.appArmorProfile)\
+      \ || \n  !has(c.securityContext.appArmorProfile.type) || \n  c.securityContext.appArmorProfile.type\
+      \ in ['RuntimeDefault', 'Localhost'])) &&\n(!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(c,\
+      \ \n  !has(c.securityContext) || \n  !has(c.securityContext.appArmorProfile) || \n  !has(c.securityContext.appArmorProfile.type)\
+      \ || \n  c.securityContext.appArmorProfile.type in ['RuntimeDefault', 'Localhost']))"
+    message: AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'],
+      spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type,
+      spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type
+      must be unset or set to allowed values.
+  validationActions:
+  - Audit

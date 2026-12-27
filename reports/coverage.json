@@ -1,0 +1,5554 @@
+{
+  "schema": 1,
+  "total_pairs": 134,
+  "pairs_both_forms_ok": 133,
+  "pairs_with_resources": 133,
+  "total_resources": 4254,
+  "pairs_with_category": {
+    "baseline": 120,
+    "boundary_values": 112,
+    "container_variants": 99,
+    "init_containers": 99,
+    "missing_fields": 133,
+    "workload_kinds": 92
+  },
+  "pairs_with_all_four_categories": 92,
+  "category_resource_counts": {
+    "baseline": 127,
+    "boundary_values": 2890,
+    "container_variants": 198,
+    "init_containers": 297,
+    "missing_fields": 1343,
+    "workload_kinds": 1200
+  },
+  "pairs": [
+    {
+      "id": "gs-disallow-capabilities",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-capabilities",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.capabilities.add[]",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.capabilities.add[]",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.capabilities.add[]"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-capabilities-strict",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-capabilities-strict",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].securityContext",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-host-namespaces",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-namespaces",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.hostIPC",
+        "spec.hostNetwork",
+        "spec.hostPID"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-host-path",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-path",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.volumes",
+        "spec.volumes.all",
+        "spec.volumes[].X(hostPath"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 47,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 33,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 15,
+        "init_containers": 3,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 47,
+      "cel_resources_evaluated": 47
+    },
+    {
+      "id": "gs-disallow-host-ports",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-ports",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].ports",
+        "spec.containers[].ports[].hostPort",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].ports[].hostPort",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].ports[].hostPort"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-host-process",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-host-process",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 13,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.windowsOptions.hostProcess",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.windowsOptions.hostProcess",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.windowsOptions.hostProcess",
+        "spec.securityContext",
+        "spec.securityContext.windowsOptions",
+        "spec.securityContext.windowsOptions.hostProcess"
+      ],
+      "covered_paths_count": 13,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-privilege-escalation",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-privilege-escalation",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.allowPrivilegeEscalation",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.allowPrivilegeEscalation",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.allowPrivilegeEscalation"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-privileged-containers",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-privileged-containers",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.privileged",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.privileged",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.privileged"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 1,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-proc-mount",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-proc-mount",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.procMount",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.procMount",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.procMount"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-disallow-selinux",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "disallow-selinux",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 23,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.seLinuxOptions.X(role",
+        "spec.containers[].securityContext.seLinuxOptions.X(user",
+        "spec.containers[].securityContext.seLinuxOptions.type",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.seLinuxOptions.X(role",
+        "spec.ephemeralContainers[].securityContext.seLinuxOptions.X(user",
+        "spec.ephemeralContainers[].securityContext.seLinuxOptions.type",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.seLinuxOptions.X(role",
+        "spec.initContainers[].securityContext.seLinuxOptions.X(user",
+        "spec.initContainers[].securityContext.seLinuxOptions.type",
+        "spec.securityContext",
+        "spec.securityContext.seLinuxOptions",
+        "spec.securityContext.seLinuxOptions.X(role",
+        "spec.securityContext.seLinuxOptions.X(user",
+        "spec.securityContext.seLinuxOptions.role",
+        "spec.securityContext.seLinuxOptions.type",
+        "spec.securityContext.seLinuxOptions.user"
+      ],
+      "covered_paths_count": 23,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-require-run-as-non-root-user",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "require-run-as-non-root-user",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 12,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.runAsUser",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.runAsUser",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.runAsUser",
+        "spec.securityContext",
+        "spec.securityContext.runAsUser"
+      ],
+      "covered_paths_count": 12,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-require-run-as-nonroot",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "require-run-as-nonroot",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 9,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.runAsNonRoot",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.runAsNonRoot",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.runAsNonRoot",
+        "spec.securityContext.runAsNonRoot",
+        "spec.securityContext.runAsNonRoot.orValue"
+      ],
+      "covered_paths_count": 9,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-restrict-apparmor-profiles",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-apparmor-profiles",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 15,
+      "extracted_paths": [
+        "metadata",
+        "metadata.annotations",
+        "metadata.annotations.container.apparmor.security.beta.kubernetes.io/*",
+        "metadata.annotations.filter",
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].apparmor",
+        "spec.containers[].securityContext",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.securityContext",
+        "spec.securityContext.appArmorProfile",
+        "spec.securityContext.appArmorProfile.type"
+      ],
+      "covered_paths_count": 15,
+      "resources_count": 55,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 41,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 4,
+      "legacy_resources_evaluated": 55,
+      "cel_resources_evaluated": 55
+    },
+    {
+      "id": "gs-restrict-seccomp",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-seccomp",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 13,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.seccompProfile.type",
+        "spec.ephemeralContainers",
+        "spec.ephemeralContainers.all",
+        "spec.ephemeralContainers[].securityContext.seccompProfile.type",
+        "spec.initContainers",
+        "spec.initContainers.all",
+        "spec.initContainers[].securityContext.seccompProfile.type",
+        "spec.securityContext",
+        "spec.securityContext.seccompProfile",
+        "spec.securityContext.seccompProfile.type"
+      ],
+      "covered_paths_count": 13,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-restrict-seccomp-strict",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-seccomp-strict",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.seccompProfile.type",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.seccompProfile.type",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.seccompProfile.type",
+        "spec.securityContext.seccompProfile.type",
+        "spec.securityContext.seccompProfile.type.hasValue",
+        "spec.securityContext.seccompProfile.type.orValue"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 3,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-restrict-sysctls",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-sysctls",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.securityContext",
+        "spec.securityContext.sysctls",
+        "spec.securityContext.sysctls.all",
+        "spec.securityContext.sysctls[].name"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "gs-restrict-volume-types",
+      "source": "giantswarm-kyverno-policies",
+      "policy_name": "restrict-volume-types",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.volumes",
+        "spec.volumes.all",
+        "spec.volumes[].keys(@)[]"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-advanced-restrict-image-registries",
+      "source": "kyverno-policies",
+      "policy_name": "advanced-restrict-image-registries",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 8,
+      "extracted_paths": [
+        "namespaceObject.metadata.name",
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]"
+      ],
+      "covered_paths_count": 8,
+      "resources_count": 45,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 31,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 45,
+      "cel_resources_evaluated": 45
+    },
+    {
+      "id": "kp-allowed-annotations",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-annotations",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.annotations.keys(@)[?contains(@, ",
+        "metadata.annotations.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 44,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 30,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 44,
+      "cel_resources_evaluated": 44
+    },
+    {
+      "id": "kp-allowed-base-images",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-base-images",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-allowed-image-repos",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-image-repos",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-allowed-podpriorities",
+      "source": "kyverno-policies",
+      "policy_name": "allowed-podpriorities",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "namespaceObject.metadata.name",
+        "spec.priorityClassName"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 48,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 34,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 46,
+      "legacy_resources_evaluated": 48,
+      "cel_resources_evaluated": 48
+    },
+    {
+      "id": "kp-application-prevent-default-project",
+      "source": "kyverno-policies",
+      "policy_name": "application-prevent-default-project",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Application"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.project",
+        "spec.project.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-block-cluster-admin-from-ns",
+      "source": "kyverno-policies",
+      "policy_name": "block-cluster-admin-from-ns",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [],
+      "extracted_path_count": 0,
+      "extracted_paths": [],
+      "covered_paths_count": 0,
+      "resources_count": 0,
+      "categories_present": [],
+      "category_counts": {},
+      "differences_count": 0,
+      "legacy_resources_evaluated": 0,
+      "cel_resources_evaluated": 0
+    },
+    {
+      "id": "kp-block-ephemeral-containers",
+      "source": "kyverno-policies",
+      "policy_name": "block-ephemeral-containers",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.X(ephemeralContainers",
+        "spec.ephemeralContainers.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-block-images-with-volumes",
+      "source": "kyverno-policies",
+      "policy_name": "block-images-with-volumes",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 41,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-block-large-images",
+      "source": "kyverno-policies",
+      "policy_name": "block-large-images",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-block-stale-images",
+      "source": "kyverno-policies",
+      "policy_name": "block-stale-images",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-block-updates-deletes",
+      "source": "kyverno-policies",
+      "policy_name": "block-updates-deletes",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Service"
+      ],
+      "extracted_path_count": 0,
+      "extracted_paths": [],
+      "covered_paths_count": 0,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-check-deprecated-apis",
+      "source": "kyverno-policies",
+      "policy_name": "check-deprecated-apis",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CSIStorageCapacity",
+        "CronJob",
+        "Csistoragecapacities",
+        "EndpointSlice",
+        "Event",
+        "FlowSchema",
+        "Flowschemas",
+        "HorizontalPodAutoscaler",
+        "PodDisruptionBudget",
+        "PodSecurityPolicy",
+        "Podsecuritypolicies",
+        "PriorityLevelConfiguration",
+        "Prioritylevelconfigurations",
+        "RuntimeClass",
+        "Runtimeclasses"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "apiVersion"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 31,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 23,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 8,
+        "workload_kinds": 2
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 31,
+      "cel_resources_evaluated": 31
+    },
+    {
+      "id": "kp-check-env-vars",
+      "source": "kyverno-policies",
+      "policy_name": "check-env-vars",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 5,
+      "extracted_paths": [
+        "spec.containers.exists",
+        "spec.containers[].env",
+        "spec.containers[].env[].name",
+        "spec.containers[].env[].value",
+        "spec.containers[].name"
+      ],
+      "covered_paths_count": 5,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-check-hpa-exists",
+      "source": "kyverno-policies",
+      "policy_name": "check-hpa-exists",
+      "legacy_ok": false,
+      "cel_ok": true,
+      "kinds": [
+        "DaemonSet",
+        "Deployment",
+        "ReplicaSet",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.name",
+        "metadata.namespace"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 39,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 28,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 11,
+        "workload_kinds": 8
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 39,
+      "cel_resources_evaluated": 39
+    },
+    {
+      "id": "kp-check-ingress-nginx-controller-version-and-annotation-policy",
+      "source": "kyverno-policies",
+      "policy_name": "check-ingress-nginx-controller-version-and-annotation-policy",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress",
+        "Pod"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "kind",
+        "metadata.annotations",
+        "metadata.annotations.X(nginx.ingress.kubernetes.io/server-snippet",
+        "metadata.annotations.exists",
+        "spec.containers",
+        "spec.containers[?(@.name==",
+        "spec.containers[].image",
+        "spec.containers[].name",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 34,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 26,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 8,
+        "init_containers": 3
+      },
+      "differences_count": 34,
+      "legacy_resources_evaluated": 34,
+      "cel_resources_evaluated": 34
+    },
+    {
+      "id": "kp-check-kernel",
+      "source": "kyverno-policies",
+      "policy_name": "check-kernel",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Node"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "status.nodeInfo.kernelVersion"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-check-nvidia-gpus",
+      "source": "kyverno-policies",
+      "policy_name": "check-nvidia-gpus",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 5,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].image",
+        "spec.containers[].resources",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 5,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-check-sa",
+      "source": "kyverno-policies",
+      "policy_name": "check-sa",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.serviceAccountName",
+        "spec.serviceAccountName.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-check-serviceaccount-secrets",
+      "source": "kyverno-policies",
+      "policy_name": "check-serviceaccount-secrets",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ServiceAccount"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "X(secrets",
+        "secrets"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-check-subjectaccessreview",
+      "source": "kyverno-policies",
+      "policy_name": "check-subjectaccessreview",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ConfigMap"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "metadata.namespace"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-deny-commands-in-exec-probe",
+      "source": "kyverno-policies",
+      "policy_name": "deny-commands-in-exec-probe",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 5,
+      "extracted_paths": [
+        "spec.containers.all",
+        "spec.containers.exists",
+        "spec.containers[].livenessProbe",
+        "spec.containers[].livenessProbe.exec.command[]",
+        "spec.containers[].livenessProbe.exec.command[].regex_match("
+      ],
+      "covered_paths_count": 5,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-deny-exec-by-namespace-label",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-namespace-label",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Pod",
+        "exec"
+      ],
+      "extracted_path_count": 0,
+      "extracted_paths": [],
+      "covered_paths_count": 0,
+      "resources_count": 31,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 24,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 7
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 31,
+      "cel_resources_evaluated": 31
+    },
+    {
+      "id": "kp-deny-exec-by-namespace-name",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-namespace-name",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Pod",
+        "exec"
+      ],
+      "extracted_path_count": 0,
+      "extracted_paths": [],
+      "covered_paths_count": 0,
+      "resources_count": 29,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 22,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 7
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 29,
+      "cel_resources_evaluated": 29
+    },
+    {
+      "id": "kp-deny-exec-by-pod-and-container",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-pod-and-container",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Pod",
+        "exec"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "container"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 29,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 22,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 7
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 29,
+      "cel_resources_evaluated": 29
+    },
+    {
+      "id": "kp-deny-exec-by-pod-label",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-pod-label",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Pod",
+        "exec"
+      ],
+      "extracted_path_count": 0,
+      "extracted_paths": [],
+      "covered_paths_count": 0,
+      "resources_count": 29,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 22,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 7
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 29,
+      "cel_resources_evaluated": 29
+    },
+    {
+      "id": "kp-deny-exec-by-pod-name",
+      "source": "kyverno-policies",
+      "policy_name": "deny-exec-by-pod-name",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Pod",
+        "exec"
+      ],
+      "extracted_path_count": 0,
+      "extracted_paths": [],
+      "covered_paths_count": 0,
+      "resources_count": 29,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 22,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 7
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 29,
+      "cel_resources_evaluated": 29
+    },
+    {
+      "id": "kp-deny-secret-service-account-token-type",
+      "source": "kyverno-policies",
+      "policy_name": "deny-secret-service-account-token-type",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Secret"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "type"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-deployment-has-multiple-replicas",
+      "source": "kyverno-policies",
+      "policy_name": "deployment-has-multiple-replicas",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Deployment"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "spec.replicas"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 31,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 23,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 8,
+        "workload_kinds": 2
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 31,
+      "cel_resources_evaluated": 31
+    },
+    {
+      "id": "kp-disallow-capabilities",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-capabilities",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.capabilities.add[]",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.capabilities.add[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.capabilities.add[]"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-capabilities-strict",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-capabilities-strict",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].securityContext",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-container-sock-mounts",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-container-sock-mounts",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.volumes",
+        "spec.volumes[].hostPath.path"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 47,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 33,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 15,
+        "init_containers": 3,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 47,
+      "cel_resources_evaluated": 47
+    },
+    {
+      "id": "kp-disallow-default-namespace",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-default-namespace",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.namespace",
+        "namespaceObject.metadata.name"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 39,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 28,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 11,
+        "workload_kinds": 8
+      },
+      "differences_count": 39,
+      "legacy_resources_evaluated": 39,
+      "cel_resources_evaluated": 39
+    },
+    {
+      "id": "kp-disallow-empty-ingress-host",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-empty-ingress-host",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.rules.orValue",
+        "spec.rules[].host",
+        "spec.rules[].http"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-disallow-helm-tiller",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-helm-tiller",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "image",
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].image",
+        "spec.ephemeralContainers",
+        "spec.initContainers"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-host-namespaces",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-namespaces",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "spec.hostIPC",
+        "spec.hostIPC.orValue",
+        "spec.hostNetwork",
+        "spec.hostNetwork.orValue",
+        "spec.hostPID",
+        "spec.hostPID.orValue"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-host-path",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-path",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.volumes.orValue",
+        "spec.volumes[].X(hostPath"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 47,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 33,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 15,
+        "init_containers": 3,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 47,
+      "cel_resources_evaluated": 47
+    },
+    {
+      "id": "kp-disallow-host-ports",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-ports",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].ports",
+        "spec.containers[].ports[].hostPort",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].ports[].hostPort",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].ports[].hostPort"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-host-process",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-host-process",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.windowsOptions.hostProcess",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.windowsOptions.hostProcess",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.windowsOptions.hostProcess"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-latest-tag",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-latest-tag",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "image",
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].image",
+        "spec.ephemeralContainers",
+        "spec.initContainers"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 3,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-privilege-escalation",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-privilege-escalation",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.allowPrivilegeEscalation",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.allowPrivilegeEscalation",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.allowPrivilegeEscalation"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-privileged-containers",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-privileged-containers",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.privileged",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.privileged",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.privileged"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 1,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-proc-mount",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-proc-mount",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.procMount",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.procMount",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.procMount"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-disallow-selinux",
+      "source": "kyverno-policies",
+      "policy_name": "disallow-selinux",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 19,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.seLinuxOptions.X(role",
+        "spec.containers[].securityContext.seLinuxOptions.X(user",
+        "spec.containers[].securityContext.seLinuxOptions.type",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.seLinuxOptions.X(role",
+        "spec.ephemeralContainers[].securityContext.seLinuxOptions.X(user",
+        "spec.ephemeralContainers[].securityContext.seLinuxOptions.type",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.seLinuxOptions.X(role",
+        "spec.initContainers[].securityContext.seLinuxOptions.X(user",
+        "spec.initContainers[].securityContext.seLinuxOptions.type",
+        "spec.securityContext.seLinuxOptions.X(role",
+        "spec.securityContext.seLinuxOptions.X(user",
+        "spec.securityContext.seLinuxOptions.role.orValue",
+        "spec.securityContext.seLinuxOptions.type",
+        "spec.securityContext.seLinuxOptions.type.orValue",
+        "spec.securityContext.seLinuxOptions.user.orValue"
+      ],
+      "covered_paths_count": 19,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-docker-socket-check",
+      "source": "kyverno-policies",
+      "policy_name": "docker-socket-check",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "metadata.labels",
+        "metadata.labels.allow-docker",
+        "spec.volumes.orValue",
+        "spec.volumes[].hostPath.path"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 48,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 34,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 15,
+        "init_containers": 3,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 48,
+      "cel_resources_evaluated": 48
+    },
+    {
+      "id": "kp-drop-all-capabilities",
+      "source": "kyverno-policies",
+      "policy_name": "drop-all-capabilities",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].securityContext",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-drop-cap-net-raw",
+      "source": "kyverno-policies",
+      "policy_name": "drop-cap-net-raw",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].securityContext",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-ensure-readonly-hostpath",
+      "source": "kyverno-policies",
+      "policy_name": "ensure-readonly-hostpath",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].volumeMounts",
+        "spec.containers[].volumeMounts[?name == ",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].volumeMounts[?name == ",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].volumeMounts[?name == ",
+        "spec.volumes.orValue",
+        "spec.volumes[[]",
+        "spec.volumes[].hostPath"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 47,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 33,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 15,
+        "init_containers": 3,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 47,
+      "cel_resources_evaluated": 47
+    },
+    {
+      "id": "kp-exclude-namespaces-example",
+      "source": "kyverno-policies",
+      "policy_name": "exclude-namespaces-example",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 9,
+      "extracted_paths": [
+        "metadata.labels",
+        "metadata.labels.foo",
+        "metadata.namespace",
+        "spec.jobTemplate.spec.template.metadata",
+        "spec.jobTemplate.spec.template.metadata.labels",
+        "spec.jobTemplate.spec.template.metadata.labels.foo",
+        "spec.template.metadata",
+        "spec.template.metadata.labels",
+        "spec.template.metadata.labels.foo"
+      ],
+      "covered_paths_count": 9,
+      "resources_count": 42,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 30,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 12,
+        "workload_kinds": 10
+      },
+      "differences_count": 6,
+      "legacy_resources_evaluated": 42,
+      "cel_resources_evaluated": 42
+    },
+    {
+      "id": "kp-forbid-cpu-limits",
+      "source": "kyverno-policies",
+      "policy_name": "forbid-cpu-limits",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.containers.exists",
+        "spec.containers[].name",
+        "spec.containers[].resources",
+        "spec.containers[].resources.limits.X(cpu"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-imagepullpolicy-always",
+      "source": "kyverno-policies",
+      "policy_name": "imagepullpolicy-always",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.containers.all",
+        "spec.containers[].image",
+        "spec.containers[].imagePullPolicy"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 9,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-ingress-host-match-tls",
+      "source": "kyverno-policies",
+      "policy_name": "ingress-host-match-tls",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.rules.all",
+        "spec.rules[].host",
+        "spec.tls.orValue",
+        "spec.tls[].hosts[]"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 1,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-inspect-csr",
+      "source": "kyverno-policies",
+      "policy_name": "inspect-csr",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CertificateSigningRequest",
+        "Certificatesigningrequests"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.request",
+        "spec.signerName.orValue",
+        "spec.usages.orValue"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 4,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 2,
+        "missing_fields": 2
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-limit-configmap-for-sa",
+      "source": "kyverno-policies",
+      "policy_name": "limit-configmap-for-sa",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ConfigMap"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.name",
+        "metadata.namespace"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-limit-containers-per-pod",
+      "source": "kyverno-policies",
+      "policy_name": "limit-containers-per-pod",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-limit-hostpath-type-pv",
+      "source": "kyverno-policies",
+      "policy_name": "limit-hostpath-type-pv",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "PersistentVolume"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.hostPath",
+        "spec.hostPath.path",
+        "spec.hostPath.path.startsWith"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-limit-hostpath-vols",
+      "source": "kyverno-policies",
+      "policy_name": "limit-hostpath-vols",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.volumes.all",
+        "spec.volumes.orValue",
+        "spec.volumes[]",
+        "spec.volumes[].hostPath"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 47,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 33,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 15,
+        "init_containers": 3,
+        "workload_kinds": 14
+      },
+      "differences_count": 43,
+      "legacy_resources_evaluated": 47,
+      "cel_resources_evaluated": 47
+    },
+    {
+      "id": "kp-memory-requests-equal-limits",
+      "source": "kyverno-policies",
+      "policy_name": "memory-requests-equal-limits",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "spec.containers.all",
+        "spec.containers[]",
+        "spec.containers[].limits",
+        "spec.containers[].memory",
+        "spec.containers[].requests",
+        "spec.containers[].resources"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-metadata-match-regex",
+      "source": "kyverno-policies",
+      "policy_name": "metadata-match-regex",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "metadata.labels"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 44,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 30,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 44,
+      "cel_resources_evaluated": 44
+    },
+    {
+      "id": "kp-no-loadbalancer-service",
+      "source": "kyverno-policies",
+      "policy_name": "no-loadbalancer-service",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Service"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "spec.type"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 1,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-no-localhost-service",
+      "source": "kyverno-policies",
+      "policy_name": "no-localhost-service",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Service"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.externalName",
+        "spec.type"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 1,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-no-secrets",
+      "source": "kyverno-policies",
+      "policy_name": "no-secrets",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 16,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].env",
+        "spec.containers[].envFrom",
+        "spec.containers[].envFrom[].X(secretRef",
+        "spec.containers[].env[].valueFrom.X(secretKeyRef",
+        "spec.containers[].name",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].envFrom[].X(secretRef",
+        "spec.ephemeralContainers[].env[].valueFrom.X(secretKeyRef",
+        "spec.ephemeralContainers[].name",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].envFrom[].X(secretRef",
+        "spec.initContainers[].env[].valueFrom.X(secretKeyRef",
+        "spec.initContainers[].name",
+        "spec.volumes.orValue",
+        "spec.volumes[].X(secret"
+      ],
+      "covered_paths_count": 16,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-pdb-maxunavailable",
+      "source": "kyverno-policies",
+      "policy_name": "pdb-maxunavailable",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "PodDisruptionBudget"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.maxUnavailable",
+        "spec.maxUnavailable.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-pod-lifetime",
+      "source": "kyverno-policies",
+      "policy_name": "pod-lifetime",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "metadata.annotations"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 44,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 30,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 44,
+      "cel_resources_evaluated": 44
+    },
+    {
+      "id": "kp-prevent-bare-pods",
+      "source": "kyverno-policies",
+      "policy_name": "prevent-bare-pods",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Pod"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata",
+        "metadata.keys(@)"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 29,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 22,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 7
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 29,
+      "cel_resources_evaluated": 29
+    },
+    {
+      "id": "kp-prevent-cr8escape",
+      "source": "kyverno-policies",
+      "policy_name": "prevent-cr8escape",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.securityContext.sysctls.orValue",
+        "spec.securityContext.sysctls[].value"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-readwriteonce-pod",
+      "source": "kyverno-policies",
+      "policy_name": "readwriteonce-pod",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "PersistentVolumeClaim"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.accessModes",
+        "spec.accessModes[]"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-require-annotations",
+      "source": "kyverno-policies",
+      "policy_name": "require-annotations",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.annotations",
+        "metadata.annotations.corp.org/department"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 44,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 30,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 44,
+      "cel_resources_evaluated": 44
+    },
+    {
+      "id": "kp-require-container-port-names",
+      "source": "kyverno-policies",
+      "policy_name": "require-container-port-names",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.containers.all",
+        "spec.containers[].name",
+        "spec.containers[].ports",
+        "spec.containers[].ports[].name"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-emptydir-requests-and-limits",
+      "source": "kyverno-policies",
+      "policy_name": "require-emptydir-requests-and-limits",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "resources.limits.ephemeral-storage",
+        "resources.requests.ephemeral-storage",
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].resources",
+        "spec.containers[].volumeMounts",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]",
+        "spec.volumes.orValue",
+        "spec.volumes[?contains(keys(@), "
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 47,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 33,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 15,
+        "init_containers": 3,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 47,
+      "cel_resources_evaluated": 47
+    },
+    {
+      "id": "kp-require-image-checksum",
+      "source": "kyverno-policies",
+      "policy_name": "require-image-checksum",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.containers.all",
+        "spec.containers[].image",
+        "spec.ephemeralContainers[].image",
+        "spec.initContainers[].image"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-ingress-https",
+      "source": "kyverno-policies",
+      "policy_name": "require-ingress-https",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "metadata.annotations",
+        "metadata.annotations.kubernetes.io/ingress.allow-http",
+        "spec.keys(@)",
+        "spec.tls"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-require-labels",
+      "source": "kyverno-policies",
+      "policy_name": "require-labels",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.labels",
+        "metadata.labels.app.kubernetes.io/name"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 44,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 30,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 44,
+      "cel_resources_evaluated": 44
+    },
+    {
+      "id": "kp-require-non-root-groups",
+      "source": "kyverno-policies",
+      "policy_name": "require-non-root-groups",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 13,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.runAsGroup",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.runAsGroup",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.runAsGroup",
+        "spec.securityContext.fsGroup",
+        "spec.securityContext.fsGroup.orValue",
+        "spec.securityContext.runAsGroup",
+        "spec.securityContext.runAsGroup.orValue",
+        "spec.securityContext.supplementalGroups",
+        "spec.securityContext.supplementalGroups.orValue"
+      ],
+      "covered_paths_count": 13,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-pod-priorityclassname",
+      "source": "kyverno-policies",
+      "policy_name": "require-pod-priorityclassname",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.priorityClassName",
+        "spec.priorityClassName.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 46,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 32,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 46,
+      "cel_resources_evaluated": 46
+    },
+    {
+      "id": "kp-require-pod-probes",
+      "source": "kyverno-policies",
+      "policy_name": "require-pod-probes",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 10,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].livenessProbe",
+        "spec.containers[].readinessProbe",
+        "spec.containers[].startupProbe",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue",
+        "spec.template.spec.containers",
+        "spec.template.spec.ephemeralContainers.orValue",
+        "spec.template.spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 10,
+      "resources_count": 41,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 28,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 13,
+        "workload_kinds": 12
+      },
+      "differences_count": 11,
+      "legacy_resources_evaluated": 41,
+      "cel_resources_evaluated": 41
+    },
+    {
+      "id": "kp-require-qos-burstable",
+      "source": "kyverno-policies",
+      "policy_name": "require-qos-burstable",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.containers.exists",
+        "spec.containers[].resources",
+        "spec.containers[].resources.keys(@)[]"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-qos-guaranteed",
+      "source": "kyverno-policies",
+      "policy_name": "require-qos-guaranteed",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "resources.limits.cpu",
+        "resources.limits.memory",
+        "resources.requests.cpu",
+        "resources.requests.memory",
+        "spec.containers",
+        "spec.containers.all",
+        "spec.containers[].resources"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 16,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-requests-limits",
+      "source": "kyverno-policies",
+      "policy_name": "require-requests-limits",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 13,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].resources",
+        "spec.containers[].resources.limits.memory",
+        "spec.containers[].resources.requests.cpu",
+        "spec.containers[].resources.requests.memory",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].resources.limits.memory",
+        "spec.ephemeralContainers[].resources.requests.cpu",
+        "spec.ephemeralContainers[].resources.requests.memory",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].resources.limits.memory",
+        "spec.initContainers[].resources.requests.cpu",
+        "spec.initContainers[].resources.requests.memory"
+      ],
+      "covered_paths_count": 13,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-ro-rootfs",
+      "source": "kyverno-policies",
+      "policy_name": "require-ro-rootfs",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 5,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.readOnlyRootFilesystem",
+        "spec.ephemeralContainers.orValue",
+        "spec.initContainers.orValue"
+      ],
+      "covered_paths_count": 5,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 7,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-run-as-non-root-user",
+      "source": "kyverno-policies",
+      "policy_name": "require-run-as-non-root-user",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 9,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.runAsUser",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.runAsUser",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.runAsUser",
+        "spec.securityContext.runAsUser",
+        "spec.securityContext.runAsUser.orValue"
+      ],
+      "covered_paths_count": 9,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-run-as-nonroot",
+      "source": "kyverno-policies",
+      "policy_name": "require-run-as-nonroot",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 9,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.runAsNonRoot",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.runAsNonRoot",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.runAsNonRoot",
+        "spec.securityContext.runAsNonRoot",
+        "spec.securityContext.runAsNonRoot.orValue"
+      ],
+      "covered_paths_count": 9,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-require-storageclass",
+      "source": "kyverno-policies",
+      "policy_name": "require-storageclass",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "PersistentVolumeClaim",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 5,
+      "extracted_paths": [
+        "kind",
+        "spec.storageClassName",
+        "spec.storageClassName.orValue",
+        "spec.volumeClaimTemplates.orValue",
+        "spec.volumeClaimTemplates[].spec.storageClassName"
+      ],
+      "covered_paths_count": 5,
+      "resources_count": 31,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 23,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 8,
+        "workload_kinds": 2
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 31,
+      "cel_resources_evaluated": 31
+    },
+    {
+      "id": "kp-restrict-annotations",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-annotations",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Ingress",
+        "Job",
+        "Pod",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.annotations.orValue",
+        "metadata.annotations.values(@)[].regex_match("
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 44,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 31,
+        "container_variants": 2,
+        "baseline": 1,
+        "missing_fields": 13,
+        "init_containers": 3,
+        "workload_kinds": 10
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 44,
+      "cel_resources_evaluated": 44
+    },
+    {
+      "id": "kp-restrict-binding-clusteradmin",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-binding-clusteradmin",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ClusterRoleBinding",
+        "RoleBinding"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "roleRef.name"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 4,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 2,
+        "missing_fields": 2
+      },
+      "differences_count": 4,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-binding-system-groups",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-binding-system-groups",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ClusterRoleBinding",
+        "RoleBinding"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "subjects.all",
+        "subjects[].name"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 4,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 2,
+        "missing_fields": 2
+      },
+      "differences_count": 4,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-clusterrole-nodesproxy",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-clusterrole-nodesproxy",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ClusterRole"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "rules",
+        "rules.exists",
+        "rules[].apiGroups[]",
+        "rules[].resources[]"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-restrict-controlplane-scheduling",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-controlplane-scheduling",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.tolerations",
+        "spec.tolerations.exists",
+        "spec.tolerations[].key"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-deprecated-registry",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-deprecated-registry",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 7,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[]",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[]",
+        "spec.initContainers.orValue",
+        "spec.initContainers[]"
+      ],
+      "covered_paths_count": 7,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-edit-for-endpoints",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-edit-for-endpoints",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ClusterRole"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "rules.exists",
+        "rules[?resources[?contains(@,"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-restrict-external-ips",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-external-ips",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Service"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.X(externalIPs",
+        "spec.externalIPs"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-image-registries",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-image-registries",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].image",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].image",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].image"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-ingress-classes",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-ingress-classes",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.annotations",
+        "metadata.annotations.kubernetes.io/ingress.class"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-ingress-defaultbackend",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-ingress-defaultbackend",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.X(defaultBackend",
+        "spec.defaultBackend"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-ingress-wildcard",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-ingress-wildcard",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.rules",
+        "spec.rules.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-jobs",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-jobs",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Job"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "metadata.ownerReferences",
+        "metadata.ownerReferences[].kind"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 31,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 23,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 8,
+        "workload_kinds": 2
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 31,
+      "cel_resources_evaluated": 31
+    },
+    {
+      "id": "kp-restrict-networkpolicy-empty-podselector",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-networkpolicy-empty-podselector",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "NetworkPolicy"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.podSelector",
+        "spec.podSelector.keys(@)"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-restrict-node-affinity",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-node-affinity",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.affinity.X(nodeAffinity",
+        "spec.affinity.nodeAffinity.hasValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-node-label-creation",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-node-label-creation",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Node"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "metadata.labels.foo"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-restrict-nodeport",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-nodeport",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Service"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "spec.type"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 1,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-pod-controller-serviceaccount-updates",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-pod-controller-serviceaccount-updates",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 4,
+      "extracted_paths": [
+        "spec.jobTemplate.spec.template.spec.serviceAccountName",
+        "spec.jobTemplate.spec.template.spec.serviceAccountName.orValue",
+        "spec.template.spec.serviceAccountName",
+        "spec.template.spec.serviceAccountName.orValue"
+      ],
+      "covered_paths_count": 4,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-sa-automount-sa-token",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-sa-automount-sa-token",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ServiceAccount"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "automountServiceAccountToken",
+        "automountServiceAccountToken.orValue"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 2,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 1,
+        "missing_fields": 1
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 2,
+      "cel_resources_evaluated": 2
+    },
+    {
+      "id": "kp-restrict-seccomp",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-seccomp",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 9,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.seccompProfile.type",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.seccompProfile.type",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.seccompProfile.type",
+        "spec.securityContext.seccompProfile.type",
+        "spec.securityContext.seccompProfile.type.orValue"
+      ],
+      "covered_paths_count": 9,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-seccomp-strict",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-seccomp-strict",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 9,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].securityContext",
+        "spec.containers[].securityContext.seccompProfile.type",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].securityContext.seccompProfile.type",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.seccompProfile.type",
+        "spec.securityContext.seccompProfile.type",
+        "spec.securityContext.seccompProfile.type.orValue"
+      ],
+      "covered_paths_count": 9,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 22,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-secret-role-verbs",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-secret-role-verbs",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ClusterRole",
+        "Role"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "rules",
+        "rules.exists",
+        "rules[?resources.contains(@,"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 4,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 2,
+        "missing_fields": 2
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-secrets-by-name",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-secrets-by-name",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 16,
+      "extracted_paths": [
+        "spec.containers",
+        "spec.containers[].env",
+        "spec.containers[].envFrom",
+        "spec.containers[].envFrom[].secretRef.name",
+        "spec.containers[].env[].valueFrom.secretKeyRef.name",
+        "spec.containers[].name",
+        "spec.ephemeralContainers.orValue",
+        "spec.ephemeralContainers[].envFrom[].secretRef.name",
+        "spec.ephemeralContainers[].env[].valueFrom.secretKeyRef.name",
+        "spec.ephemeralContainers[].name",
+        "spec.initContainers.orValue",
+        "spec.initContainers[].envFrom[].secretRef.name",
+        "spec.initContainers[].env[].valueFrom.secretKeyRef.name",
+        "spec.initContainers[].name",
+        "spec.volumes.orValue",
+        "spec.volumes[].secret.secretName"
+      ],
+      "covered_paths_count": 16,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-service-port-range",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-service-port-range",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Service"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.ports.all",
+        "spec.ports[].port"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 1,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-storageclass",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-storageclass",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "StorageClass",
+        "Storageclasses"
+      ],
+      "extracted_path_count": 1,
+      "extracted_paths": [
+        "reclaimPolicy"
+      ],
+      "covered_paths_count": 1,
+      "resources_count": 4,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 2,
+        "missing_fields": 2
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-sysctls",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-sysctls",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 2,
+      "extracted_paths": [
+        "spec.securityContext.sysctls.orValue",
+        "spec.securityContext.sysctls[].name"
+      ],
+      "covered_paths_count": 2,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-volume-types",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-volume-types",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.volumes",
+        "spec.volumes.all",
+        "spec.volumes[].keys(@)[]"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-restrict-wildcard-resources",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-wildcard-resources",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ClusterRole",
+        "Role"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "rules",
+        "rules.exists",
+        "rules[].resources[],"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 4,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 2,
+        "missing_fields": 2
+      },
+      "differences_count": 4,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-restrict-wildcard-verbs",
+      "source": "kyverno-policies",
+      "policy_name": "restrict-wildcard-verbs",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "ClusterRole",
+        "Role"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "rules",
+        "rules.exists",
+        "rules[].verbs[]),"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 4,
+      "categories_present": [
+        "baseline",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "baseline": 2,
+        "missing_fields": 2
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-secrets-not-from-env-vars",
+      "source": "kyverno-policies",
+      "policy_name": "secrets-not-from-env-vars",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "spec.containers.all",
+        "spec.containers[].env",
+        "spec.containers[].envFrom",
+        "spec.containers[].envFrom[].X(secretRef",
+        "spec.containers[].env[].valueFrom.X(secretKeyRef",
+        "spec.containers[].name"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    },
+    {
+      "id": "kp-topologyspreadconstraints-policy",
+      "source": "kyverno-policies",
+      "policy_name": "topologyspreadconstraints-policy",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Deployment",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "spec.replicas",
+        "spec.template.spec.topologySpreadConstraints.orValue",
+        "spec.template.spec.topologySpreadConstraints[?topologyKey=="
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 33,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 24,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 9,
+        "workload_kinds": 4
+      },
+      "differences_count": 0,
+      "legacy_resources_evaluated": 33,
+      "cel_resources_evaluated": 33
+    },
+    {
+      "id": "kp-unique-ingress-path",
+      "source": "kyverno-policies",
+      "policy_name": "unique-ingress-path",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "Ingress"
+      ],
+      "extracted_path_count": 3,
+      "extracted_paths": [
+        "metadata.namespace",
+        "spec.rules.orValue",
+        "spec.rules[].http.paths[].path"
+      ],
+      "covered_paths_count": 3,
+      "resources_count": 4,
+      "categories_present": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "category_counts": {
+        "boundary_values": 3,
+        "missing_fields": 1
+      },
+      "differences_count": 4,
+      "legacy_resources_evaluated": 4,
+      "cel_resources_evaluated": 4
+    },
+    {
+      "id": "kp-validate-probes",
+      "source": "kyverno-policies",
+      "policy_name": "validate-probes",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "DaemonSet",
+        "Deployment",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "spec.containers[].livenessProbe",
+        "spec.containers[].readinessProbe",
+        "spec.template.spec.containers.exists",
+        "spec.template.spec.containers[]",
+        "spec.template.spec.containers[].livenessProbe",
+        "spec.template.spec.containers[].readinessProbe"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 35,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 25,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 10,
+        "workload_kinds": 6
+      },
+      "differences_count": 6,
+      "legacy_resources_evaluated": 35,
+      "cel_resources_evaluated": 35
+    },
+    {
+      "id": "kp-validate-userid-groupid-fsgroup",
+      "source": "kyverno-policies",
+      "policy_name": "validate-userid-groupid-fsgroup",
+      "legacy_ok": true,
+      "cel_ok": true,
+      "kinds": [
+        "CronJob",
+        "DaemonSet",
+        "Deployment",
+        "Job",
+        "Pod",
+        "ReplicaSet",
+        "ReplicationController",
+        "StatefulSet"
+      ],
+      "extracted_path_count": 6,
+      "extracted_paths": [
+        "spec.securityContext.fsGroup",
+        "spec.securityContext.fsGroup.orValue",
+        "spec.securityContext.runAsGroup",
+        "spec.securityContext.runAsGroup.orValue",
+        "spec.securityContext.runAsUser",
+        "spec.securityContext.runAsUser.orValue"
+      ],
+      "covered_paths_count": 6,
+      "resources_count": 43,
+      "categories_present": [
+        "baseline",
+        "boundary_values",
+        "container_variants",
+        "init_containers",
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "category_counts": {
+        "boundary_values": 29,
+        "container_variants": 2,
+        "baseline": 1,
+        "init_containers": 3,
+        "missing_fields": 14,
+        "workload_kinds": 14
+      },
+      "differences_count": 2,
+      "legacy_resources_evaluated": 43,
+      "cel_resources_evaluated": 43
+    }
+  ]
+}

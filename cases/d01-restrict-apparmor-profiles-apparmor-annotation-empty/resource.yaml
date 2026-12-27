@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: apparmor-annotation-empty
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/app: ''
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25

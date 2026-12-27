@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: workload-replicationcontroller-missing-probes
+spec:
+  template:
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.25

@@ -1,0 +1,1724 @@
+{
+  "schema": 1,
+  "selected_count": 14,
+  "all_repetitions_consistent": true,
+  "diffs": [
+    {
+      "id": "d01-restrict-apparmor-profiles-apparmor-annotation-empty",
+      "policy_pair_id": "gs-restrict-apparmor-profiles",
+      "policy_name": "restrict-apparmor-profiles",
+      "source": "giantswarm-kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1beta1",
+      "legacy_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+      "cel_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+      "candidate_resource": "apparmor-annotation-empty",
+      "categories": [
+        "boundary_values"
+      ],
+      "trigger_paths": [
+        "metadata.annotations",
+        "metadata.annotations.container.apparmor.security.beta.kubernetes.io/*",
+        "metadata.annotations.filter",
+        "spec.containers[].apparmor",
+        "spec.securityContext.appArmorProfile",
+        "spec.securityContext.appArmorProfile.type"
+      ],
+      "cited": "apparmor",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "apparmor-annotation-empty",
+          "annotations": {
+            "container.apparmor.security.beta.kubernetes.io/app": ""
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: apparmor-annotation-empty\n  annotations:\n    container.apparmor.security.beta.kubernetes.io/app: ''\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n",
+      "shrink_steps": 17,
+      "cache_calls": 36,
+      "legacy_decision": "deny",
+      "cel_decision": "allow",
+      "legacy_statuses": [
+        "fail"
+      ],
+      "cel_statuses": [
+        "pass"
+      ],
+      "legacy_messages": [
+        "validation error: Specifying other AppArmor profiles is disallowed. The annotation `container.apparmor.security.beta.kubernetes.io` if defined must not be set to anything other than `runtime/default` or `localhost/*`. rule app-armor failed at path /metadata/annotations/container.apparmor.security.beta.kubernetes.io/app/"
+      ],
+      "cel_messages": [
+        "success"
+      ],
+      "legacy_raw": [
+        {
+          "result": "fail",
+          "rule": "app-armor",
+          "policy": "restrict-apparmor-profiles",
+          "message": "validation error: Specifying other AppArmor profiles is disallowed. The annotation `container.apparmor.security.beta.kubernetes.io` if defined must not be set to anything other than `runtime/default` or `localhost/*`. rule app-armor failed at path /metadata/annotations/container.apparmor.security.be"
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "pass",
+          "rule": "validation",
+          "policy": "restrict-apparmor-profiles",
+          "message": "success"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "validation error: Specifying other AppArmor profiles is disallowed. The annotation `container.apparmor.security.beta.kubernetes.io` if defined must not be set to anything other than `runtime/default` or `localhost/*`. rule app-armor failed at path /metadata/annotations/container.apparmor.security.beta.kubernetes.io/app/"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "validation error: Specifying other AppArmor profiles is disallowed. The annotation `container.apparmor.security.beta.kubernetes.io` if defined must not be set to anything other than `runtime/default` or `localhost/*`. rule app-armor failed at path /metadata/annotations/container.apparmor.security.beta.kubernetes.io/app/"
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d01-restrict-apparmor-profiles-apparmor-annotation-empty",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "CEL allows the empty string in its allowed annotation values ['', 'runtime/default', 'localhost/*']; legacy pattern 'runtime/default | localhost/*' rejects an empty annotation value."
+    },
+    {
+      "id": "d02-restrict-apparmor-profiles-apparmor-annotation-localhost-foo",
+      "policy_pair_id": "gs-restrict-apparmor-profiles",
+      "policy_name": "restrict-apparmor-profiles",
+      "source": "giantswarm-kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1beta1",
+      "legacy_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+      "cel_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+      "candidate_resource": "apparmor-annotation-localhost-foo",
+      "categories": [
+        "boundary_values"
+      ],
+      "trigger_paths": [
+        "metadata.annotations",
+        "metadata.annotations.container.apparmor.security.beta.kubernetes.io/*",
+        "metadata.annotations.filter",
+        "spec.containers[].apparmor",
+        "spec.securityContext.appArmorProfile",
+        "spec.securityContext.appArmorProfile.type"
+      ],
+      "cited": "apparmor",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "apparmor-annotation-localhost-foo",
+          "annotations": {
+            "container.apparmor.security.beta.kubernetes.io/app": "localhost/foo"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: apparmor-annotation-localhost-foo\n  annotations:\n    container.apparmor.security.beta.kubernetes.io/app: localhost/foo\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n",
+      "shrink_steps": 17,
+      "cache_calls": 36,
+      "legacy_decision": "allow",
+      "cel_decision": "deny",
+      "legacy_statuses": [
+        "pass"
+      ],
+      "cel_statuses": [
+        "fail"
+      ],
+      "legacy_messages": [
+        "validation rule 'app-armor' passed."
+      ],
+      "cel_messages": [
+        "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+      ],
+      "legacy_raw": [
+        {
+          "result": "pass",
+          "rule": "app-armor",
+          "policy": "restrict-apparmor-profiles",
+          "message": "validation rule 'app-armor' passed."
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "fail",
+          "rule": "validation",
+          "policy": "restrict-apparmor-profiles",
+          "message": "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemer"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'app-armor' passed."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'app-armor' passed."
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d02-restrict-apparmor-profiles-apparmor-annotation-localhost-foo",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "CEL compares annotation values against the literal 'localhost/*' (and checks spec/container appArmorProfile fields) while the legacy pattern treats 'localhost/*' as a prefix wildcard and only inspects metadata annotations."
+    },
+    {
+      "id": "d03-restrict-apparmor-profiles-apparmor-profile-container-unconfined",
+      "policy_pair_id": "gs-restrict-apparmor-profiles",
+      "policy_name": "restrict-apparmor-profiles",
+      "source": "giantswarm-kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1beta1",
+      "legacy_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+      "cel_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+      "candidate_resource": "apparmor-profile-container-unconfined",
+      "categories": [
+        "boundary_values"
+      ],
+      "trigger_paths": [
+        "spec.securityContext.appArmorProfile",
+        "spec.securityContext.appArmorProfile.type"
+      ],
+      "cited": "apparmor",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "apparmor-profile-container-unconfined"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25",
+              "securityContext": {
+                "appArmorProfile": {
+                  "type": "Unconfined"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: apparmor-profile-container-unconfined\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n    securityContext:\n      appArmorProfile:\n        type: Unconfined\n",
+      "shrink_steps": 33,
+      "cache_calls": 54,
+      "legacy_decision": "allow",
+      "cel_decision": "deny",
+      "legacy_statuses": [
+        "pass"
+      ],
+      "cel_statuses": [
+        "fail"
+      ],
+      "legacy_messages": [
+        "validation rule 'app-armor' passed."
+      ],
+      "cel_messages": [
+        "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+      ],
+      "legacy_raw": [
+        {
+          "result": "pass",
+          "rule": "app-armor",
+          "policy": "restrict-apparmor-profiles",
+          "message": "validation rule 'app-armor' passed."
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "fail",
+          "rule": "validation",
+          "policy": "restrict-apparmor-profiles",
+          "message": "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemer"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'app-armor' passed."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'app-armor' passed."
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d03-restrict-apparmor-profiles-apparmor-profile-container-unconfined",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy pattern only inspects metadata annotations; CEL additionally validates spec/container securityContext.appArmorProfile.type against RuntimeDefault/Localhost."
+    },
+    {
+      "id": "d04-restrict-apparmor-profiles-apparmor-profile-pod-unconfined",
+      "policy_pair_id": "gs-restrict-apparmor-profiles",
+      "policy_name": "restrict-apparmor-profiles",
+      "source": "giantswarm-kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1beta1",
+      "legacy_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+      "cel_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+      "candidate_resource": "apparmor-profile-pod-unconfined",
+      "categories": [
+        "boundary_values"
+      ],
+      "trigger_paths": [
+        "spec.securityContext.appArmorProfile",
+        "spec.securityContext.appArmorProfile.type"
+      ],
+      "cited": "apparmor",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "apparmor-profile-pod-unconfined"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ],
+          "securityContext": {
+            "appArmorProfile": {
+              "type": "Unconfined"
+            }
+          }
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: apparmor-profile-pod-unconfined\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n  securityContext:\n    appArmorProfile:\n      type: Unconfined\n",
+      "shrink_steps": 8,
+      "cache_calls": 18,
+      "legacy_decision": "allow",
+      "cel_decision": "deny",
+      "legacy_statuses": [
+        "pass"
+      ],
+      "cel_statuses": [
+        "fail"
+      ],
+      "legacy_messages": [
+        "validation rule 'app-armor' passed."
+      ],
+      "cel_messages": [
+        "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+      ],
+      "legacy_raw": [
+        {
+          "result": "pass",
+          "rule": "app-armor",
+          "policy": "restrict-apparmor-profiles",
+          "message": "validation rule 'app-armor' passed."
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "fail",
+          "rule": "validation",
+          "policy": "restrict-apparmor-profiles",
+          "message": "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemer"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'app-armor' passed."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'app-armor' passed."
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d04-restrict-apparmor-profiles-apparmor-profile-pod-unconfined",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy pattern only inspects metadata annotations; CEL additionally validates spec/container securityContext.appArmorProfile.type against RuntimeDefault/Localhost."
+    },
+    {
+      "id": "d05-ensure-readonly-hostpath-hostpath-docker-sock",
+      "policy_pair_id": "kp-ensure-readonly-hostpath",
+      "policy_name": "ensure-readonly-hostpath",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1alpha1",
+      "legacy_source_path": "kyverno/policies@release-1.19:other/ensure-readonly-hostpath/ensure-readonly-hostpath.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:other-vpol/ensure-readonly-hostpath/ensure-readonly-hostpath.yaml",
+      "candidate_resource": "hostpath-docker-sock",
+      "categories": [
+        "boundary_values"
+      ],
+      "trigger_paths": [
+        "spec.volumes.orValue",
+        "spec.volumes[[]",
+        "spec.volumes[].hostPath"
+      ],
+      "cited": "missing_field",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "hostpath-docker-sock"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "docker",
+              "hostPath": {}
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: hostpath-docker-sock\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n  volumes:\n  - name: docker\n    hostPath: {}\n",
+      "shrink_steps": 16,
+      "cache_calls": 22,
+      "legacy_decision": "allow",
+      "cel_decision": "error",
+      "legacy_statuses": [],
+      "cel_statuses": [
+        "error"
+      ],
+      "legacy_messages": [],
+      "cel_messages": [
+        "error: no such key: volumeMounts"
+      ],
+      "legacy_raw": [],
+      "cel_raw": [
+        {
+          "result": "error",
+          "rule": "validation",
+          "policy": "ensure-readonly-hostpath",
+          "message": "error: no such key: volumeMounts"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "error",
+            "statuses": [
+              "error"
+            ],
+            "messages": [
+              "error: no such key: volumeMounts"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "error",
+            "statuses": [
+              "error"
+            ],
+            "messages": [
+              "error: no such key: volumeMounts"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d05-ensure-readonly-hostpath-hostpath-docker-sock",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "CEL calls container.volumeMounts.orValue([]) without optional access; a container that omits volumeMounts raises 'no such key: volumeMounts'. Legacy JMESPath counts zero mounts and passes the precondition/check."
+    },
+    {
+      "id": "d06-ensure-readonly-hostpath-hostpath-volume-unmounted",
+      "policy_pair_id": "kp-ensure-readonly-hostpath",
+      "policy_name": "ensure-readonly-hostpath",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1alpha1",
+      "legacy_source_path": "kyverno/policies@release-1.19:other/ensure-readonly-hostpath/ensure-readonly-hostpath.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:other-vpol/ensure-readonly-hostpath/ensure-readonly-hostpath.yaml",
+      "candidate_resource": "hostpath-volume-unmounted",
+      "categories": [
+        "boundary_values",
+        "missing_fields"
+      ],
+      "trigger_paths": [
+        "spec.containers[].volumeMounts",
+        "spec.containers[].volumeMounts[?name == ",
+        "spec.ephemeralContainers[].volumeMounts[?name == ",
+        "spec.initContainers[].volumeMounts[?name == ",
+        "spec.volumes.orValue",
+        "spec.volumes[[]",
+        "spec.volumes[].hostPath"
+      ],
+      "cited": "missing_field",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "hostpath-volume-unmounted"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "hostpath",
+              "hostPath": {}
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: hostpath-volume-unmounted\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n  volumes:\n  - name: hostpath\n    hostPath: {}\n",
+      "shrink_steps": 12,
+      "cache_calls": 20,
+      "legacy_decision": "allow",
+      "cel_decision": "error",
+      "legacy_statuses": [],
+      "cel_statuses": [
+        "error"
+      ],
+      "legacy_messages": [],
+      "cel_messages": [
+        "error: no such key: volumeMounts"
+      ],
+      "legacy_raw": [],
+      "cel_raw": [
+        {
+          "result": "error",
+          "rule": "validation",
+          "policy": "ensure-readonly-hostpath",
+          "message": "error: no such key: volumeMounts"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "error",
+            "statuses": [
+              "error"
+            ],
+            "messages": [
+              "error: no such key: volumeMounts"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "error",
+            "statuses": [
+              "error"
+            ],
+            "messages": [
+              "error: no such key: volumeMounts"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d06-ensure-readonly-hostpath-hostpath-volume-unmounted",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "CEL calls container.volumeMounts.orValue([]) without optional access; a container that omits volumeMounts raises 'no such key: volumeMounts'. Legacy JMESPath counts zero mounts and passes the precondition/check."
+    },
+    {
+      "id": "d07-disallow-capabilities-strict-workload-replicationcontroller-miss",
+      "policy_pair_id": "gs-disallow-capabilities-strict",
+      "policy_name": "disallow-capabilities-strict",
+      "source": "giantswarm-kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1beta1",
+      "legacy_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+      "cel_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+      "candidate_resource": "workload-replicationcontroller-missing-probes",
+      "categories": [
+        "missing_fields",
+        "workload_kinds"
+      ],
+      "trigger_paths": [],
+      "cited": "autogen_replicationcontroller",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "ReplicationController",
+        "metadata": {
+          "name": "workload-replicationcontroller-missing-probes"
+        },
+        "spec": {
+          "template": {
+            "spec": {
+              "containers": [
+                {
+                  "name": "app",
+                  "image": "nginx:1.25"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: ReplicationController\nmetadata:\n  name: workload-replicationcontroller-missing-probes\nspec:\n  template:\n    spec:\n      containers:\n      - name: app\n        image: nginx:1.25\n",
+      "shrink_steps": 12,
+      "cache_calls": 18,
+      "legacy_decision": "deny",
+      "cel_decision": "allow",
+      "legacy_statuses": [
+        "fail",
+        "pass"
+      ],
+      "cel_statuses": [],
+      "legacy_messages": [
+        "validation failure: Containers must drop `ALL` capabilities.",
+        "rule passed"
+      ],
+      "cel_messages": [],
+      "legacy_raw": [
+        {
+          "result": "fail",
+          "rule": "autogen-require-drop-all",
+          "policy": "disallow-capabilities-strict",
+          "message": "validation failure: Containers must drop `ALL` capabilities."
+        },
+        {
+          "result": "pass",
+          "rule": "autogen-adding-capabilities-strict",
+          "policy": "disallow-capabilities-strict",
+          "message": "rule passed"
+        }
+      ],
+      "cel_raw": [],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail",
+              "pass"
+            ],
+            "messages": [
+              "validation failure: Containers must drop `ALL` capabilities.",
+              "rule passed"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail",
+              "pass"
+            ],
+            "messages": [
+              "validation failure: Containers must drop `ALL` capabilities.",
+              "rule passed"
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d07-disallow-capabilities-strict-workload-replicationcontroller-miss",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy Kyverno autogen covers ReplicationController while the CEL ValidatingPolicy autogen/matchConstraints for this pair do not, so legacy denies and CEL allows ReplicationController resources."
+    },
+    {
+      "id": "d08-check-ingress-nginx-controller-version-and-annotation-policy-ini",
+      "policy_pair_id": "kp-check-ingress-nginx-controller-version-and-annotation-policy",
+      "policy_name": "check-ingress-nginx-controller-version-and-annotation-policy",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1alpha1",
+      "legacy_source_path": "kyverno/policies@release-1.19:other/check-ingress-nginx-controller-version-and-annotation-policy/check-ingress-nginx-controller-version-and-annotation-policy.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:other-vpol/check-ingress-nginx-controller-version-and-annotation-policy/check-ingress-nginx-controller-version-and-annotation-policy.yaml",
+      "candidate_resource": "init-privileged",
+      "categories": [
+        "boundary_values",
+        "init_containers"
+      ],
+      "trigger_paths": [
+        "spec.initContainers.orValue"
+      ],
+      "cited": "",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "init-privileged"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: init-privileged\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n",
+      "shrink_steps": 6,
+      "cache_calls": 14,
+      "legacy_decision": "deny",
+      "cel_decision": "allow",
+      "legacy_statuses": [
+        "fail",
+        "pass"
+      ],
+      "cel_statuses": [
+        "pass"
+      ],
+      "legacy_messages": [
+        "validation error: The ingress-nginx controller image version must start with v1.11. rule ensure-ingress-nginx-controller-version-pattern failed at path /spec/containers/0/image/",
+        "validation rule 'deny-lower-ingress-nginx-controller-versions' passed."
+      ],
+      "cel_messages": [
+        "success"
+      ],
+      "legacy_raw": [
+        {
+          "result": "fail",
+          "rule": "ensure-ingress-nginx-controller-version-pattern",
+          "policy": "check-ingress-nginx-controller-version-and-annotation-policy",
+          "message": "validation error: The ingress-nginx controller image version must start with v1.11. rule ensure-ingress-nginx-controller-version-pattern failed at path /spec/containers/0/image/"
+        },
+        {
+          "result": "pass",
+          "rule": "deny-lower-ingress-nginx-controller-versions",
+          "policy": "check-ingress-nginx-controller-version-and-annotation-policy",
+          "message": "validation rule 'deny-lower-ingress-nginx-controller-versions' passed."
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "pass",
+          "rule": "validation",
+          "policy": "check-ingress-nginx-controller-version-and-annotation-policy",
+          "message": "success"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail",
+              "pass"
+            ],
+            "messages": [
+              "validation error: The ingress-nginx controller image version must start with v1.11. rule ensure-ingress-nginx-controller-version-pattern failed at path /spec/containers/0/image/",
+              "validation rule 'deny-lower-ingress-nginx-controller-versions' passed."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail",
+              "pass"
+            ],
+            "messages": [
+              "validation error: The ingress-nginx controller image version must start with v1.11. rule ensure-ingress-nginx-controller-version-pattern failed at path /spec/containers/0/image/",
+              "validation rule 'deny-lower-ingress-nginx-controller-versions' passed."
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d08-check-ingress-nginx-controller-version-and-annotation-policy-ini",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy pattern list entry for a container named controller is not optional, so Pods without a controller container fail; CEL all() over matching controller containers is vacuously true."
+    },
+    {
+      "id": "d09-disallow-latest-tag-init-latest",
+      "policy_pair_id": "kp-disallow-latest-tag",
+      "policy_name": "disallow-latest-tag",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1alpha1",
+      "legacy_source_path": "kyverno/policies@release-1.19:best-practices/disallow-latest-tag/disallow-latest-tag.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:best-practices-vpol/disallow-latest-tag/disallow-latest-tag.yaml",
+      "candidate_resource": "init-latest",
+      "categories": [
+        "boundary_values",
+        "init_containers"
+      ],
+      "trigger_paths": [
+        "image",
+        "spec.containers[].image",
+        "spec.initContainers"
+      ],
+      "cited": "",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "init-latest"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init",
+              "image": "busybox:latest"
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: init-latest\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n  initContainers:\n  - name: init\n    image: busybox:latest\n",
+      "shrink_steps": 7,
+      "cache_calls": 16,
+      "legacy_decision": "deny",
+      "cel_decision": "allow",
+      "legacy_statuses": [
+        "fail",
+        "pass"
+      ],
+      "cel_statuses": [
+        "pass"
+      ],
+      "legacy_messages": [
+        "rule passed",
+        "validation failure: validation error: Using a mutable image tag e.g. 'latest' is not allowed. rule validate-image-tag failed at path /image/"
+      ],
+      "cel_messages": [
+        "success"
+      ],
+      "legacy_raw": [
+        {
+          "result": "pass",
+          "rule": "require-image-tag",
+          "policy": "disallow-latest-tag",
+          "message": "rule passed"
+        },
+        {
+          "result": "fail",
+          "rule": "validate-image-tag",
+          "policy": "disallow-latest-tag",
+          "message": "validation failure: validation error: Using a mutable image tag e.g. 'latest' is not allowed. rule validate-image-tag failed at path /image/"
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "pass",
+          "rule": "validation",
+          "policy": "disallow-latest-tag",
+          "message": "success"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail",
+              "pass"
+            ],
+            "messages": [
+              "rule passed",
+              "validation failure: validation error: Using a mutable image tag e.g. 'latest' is not allowed. rule validate-image-tag failed at path /image/"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail",
+              "pass"
+            ],
+            "messages": [
+              "rule passed",
+              "validation failure: validation error: Using a mutable image tag e.g. 'latest' is not allowed. rule validate-image-tag failed at path /image/"
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d09-disallow-latest-tag-init-latest",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy foreach walks containers, initContainers and ephemeralContainers; CEL validations only inspect object.spec.containers, so mutable tags in init/ephemeral containers pass."
+    },
+    {
+      "id": "d10-require-pod-probes-init-privileged",
+      "policy_pair_id": "kp-require-pod-probes",
+      "policy_name": "require-pod-probes",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1beta1",
+      "legacy_source_path": "kyverno/policies@release-1.19:best-practices/require-probes/require-probes.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-probes/require-probes.yaml",
+      "candidate_resource": "init-privileged",
+      "categories": [
+        "boundary_values",
+        "init_containers"
+      ],
+      "trigger_paths": [
+        "spec.initContainers.orValue",
+        "spec.template.spec.initContainers.orValue"
+      ],
+      "cited": "",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "init-privileged"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25",
+              "readinessProbe": {}
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init",
+              "image": "busybox:1.36"
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: init-privileged\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n    readinessProbe: {}\n  initContainers:\n  - name: init\n    image: busybox:1.36\n",
+      "shrink_steps": 13,
+      "cache_calls": 22,
+      "legacy_decision": "allow",
+      "cel_decision": "deny",
+      "legacy_statuses": [
+        "pass"
+      ],
+      "cel_statuses": [
+        "fail"
+      ],
+      "legacy_messages": [
+        "rule passed"
+      ],
+      "cel_messages": [
+        "All containers must have at least one probe (livenessProbe, readinessProbe, or startupProbe) defined. Missing probes in containers: init"
+      ],
+      "legacy_raw": [
+        {
+          "result": "pass",
+          "rule": "validate-probes",
+          "policy": "require-pod-probes",
+          "message": "rule passed"
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "fail",
+          "rule": "validation",
+          "policy": "require-pod-probes",
+          "message": "All containers must have at least one probe (livenessProbe, readinessProbe, or startupProbe) defined. Missing probes in containers: init"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "rule passed"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "rule passed"
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "All containers must have at least one probe (livenessProbe, readinessProbe, or startupProbe) defined. Missing probes in containers: init"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "All containers must have at least one probe (livenessProbe, readinessProbe, or startupProbe) defined. Missing probes in containers: init"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d10-require-pod-probes-init-privileged",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "CEL allContainers includes init/ephemeral containers and its matchConstraints cover Job/CronJob/ReplicaSet; legacy foreach only walks spec.containers and its autogen list omits those controllers."
+    },
+    {
+      "id": "d11-require-ro-rootfs-init-privileged",
+      "policy_pair_id": "kp-require-ro-rootfs",
+      "policy_name": "require-ro-rootfs",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1",
+      "legacy_source_path": "kyverno/policies@release-1.19:best-practices/require-ro-rootfs/require-ro-rootfs.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:best-practices-vpol/require-ro-rootfs/require-ro-rootfs.yaml",
+      "candidate_resource": "init-privileged",
+      "categories": [
+        "boundary_values",
+        "init_containers"
+      ],
+      "trigger_paths": [
+        "spec.initContainers.orValue"
+      ],
+      "cited": "",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "init-privileged"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25",
+              "securityContext": {
+                "readOnlyRootFilesystem": true
+              }
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init",
+              "image": "busybox:1.36"
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: init-privileged\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n    securityContext:\n      readOnlyRootFilesystem: true\n  initContainers:\n  - name: init\n    image: busybox:1.36\n",
+      "shrink_steps": 40,
+      "cache_calls": 64,
+      "legacy_decision": "allow",
+      "cel_decision": "deny",
+      "legacy_statuses": [
+        "pass"
+      ],
+      "cel_statuses": [
+        "fail"
+      ],
+      "legacy_messages": [
+        "validation rule 'validate-readOnlyRootFilesystem' passed."
+      ],
+      "cel_messages": [
+        "Root filesystem must be read-only."
+      ],
+      "legacy_raw": [
+        {
+          "result": "pass",
+          "rule": "validate-readOnlyRootFilesystem",
+          "policy": "require-ro-rootfs",
+          "message": "validation rule 'validate-readOnlyRootFilesystem' passed."
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "fail",
+          "rule": "validation",
+          "policy": "require-ro-rootfs",
+          "message": "Root filesystem must be read-only."
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'validate-readOnlyRootFilesystem' passed."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "validation rule 'validate-readOnlyRootFilesystem' passed."
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "Root filesystem must be read-only."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "Root filesystem must be read-only."
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d11-require-ro-rootfs-init-privileged",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy pattern inspects spec.containers only; CEL allContainers includes initContainers and ephemeralContainers."
+    },
+    {
+      "id": "d12-restrict-seccomp-strict-init-privileged",
+      "policy_pair_id": "kp-restrict-seccomp-strict",
+      "policy_name": "restrict-seccomp-strict",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1alpha1",
+      "legacy_source_path": "kyverno/policies@release-1.19:pod-security/restricted/restrict-seccomp-strict/restrict-seccomp-strict.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:pod-security-vpol/restricted/restrict-seccomp-strict/restrict-seccomp-strict.yaml",
+      "candidate_resource": "init-privileged",
+      "categories": [
+        "boundary_values",
+        "init_containers"
+      ],
+      "trigger_paths": [
+        "spec.initContainers.orValue",
+        "spec.initContainers[].securityContext.seccompProfile.type"
+      ],
+      "cited": "",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "init-privileged"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "nginx:1.25"
+            }
+          ]
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: init-privileged\nspec:\n  containers:\n  - name: app\n    image: nginx:1.25\n",
+      "shrink_steps": 6,
+      "cache_calls": 14,
+      "legacy_decision": "deny",
+      "cel_decision": "allow",
+      "legacy_statuses": [
+        "fail"
+      ],
+      "cel_statuses": [
+        "pass"
+      ],
+      "legacy_messages": [
+        "validation error: Use of custom Seccomp profiles is disallowed. The fields spec.securityContext.seccompProfile.type, spec.containers[*].securityContext.seccompProfile.type, spec.initContainers[*].securityContext.seccompProfile.type, and spec.ephemeralContainers[*].securityContext.seccompProfile.type must be set to `RuntimeDefault` or `Localhost`. rule check-seccomp-strict[0] failed at path /spec/s..."
+      ],
+      "cel_messages": [
+        "success"
+      ],
+      "legacy_raw": [
+        {
+          "result": "fail",
+          "rule": "check-seccomp-strict",
+          "policy": "restrict-seccomp-strict",
+          "message": "validation error: Use of custom Seccomp profiles is disallowed. The fields spec.securityContext.seccompProfile.type, spec.containers[*].securityContext.seccompProfile.type, spec.initContainers[*].securityContext.seccompProfile.type, and spec.ephemeralContainers[*].securityContext.seccompProfile.type"
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "pass",
+          "rule": "validation",
+          "policy": "restrict-seccomp-strict",
+          "message": "success"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "validation error: Use of custom Seccomp profiles is disallowed. The fields spec.securityContext.seccompProfile.type, spec.containers[*].securityContext.seccompProfile.type, spec.initContainers[*].securityContext.seccompProfile.type, and spec.ephemeralContainers[*].securityContext.seccompProfile.type must be set to `RuntimeDefault` or `Localhost`. rule check-seccomp-strict[0] failed at path /spec/s..."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "validation error: Use of custom Seccomp profiles is disallowed. The fields spec.securityContext.seccompProfile.type, spec.containers[*].securityContext.seccompProfile.type, spec.initContainers[*].securityContext.seccompProfile.type, and spec.ephemeralContainers[*].securityContext.seccompProfile.type must be set to `RuntimeDefault` or `Localhost`. rule check-seccomp-strict[0] failed at path /spec/s..."
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d12-restrict-seccomp-strict-init-privileged",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "CEL uses optional field defaults to RuntimeDefault when seccompProfile is absent; legacy anyPattern requires an explicit seccompProfile.type on Pod/containers."
+    },
+    {
+      "id": "d13-validate-probes-workload-statefulset-privileged-latest",
+      "policy_pair_id": "kp-validate-probes",
+      "policy_name": "validate-probes",
+      "source": "kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1alpha1",
+      "legacy_source_path": "kyverno/policies@release-1.19:other/ensure-probes-different/ensure-probes-different.yaml",
+      "cel_source_path": "kyverno/policies@release-1.19:other-vpol/ensure-probes-different/ensure-probes-different.yaml",
+      "candidate_resource": "workload-statefulset-privileged-latest",
+      "categories": [
+        "boundary_values",
+        "workload_kinds"
+      ],
+      "trigger_paths": [],
+      "cited": "",
+      "minimized_resource": {
+        "apiVersion": "apps/v1",
+        "kind": "StatefulSet",
+        "metadata": {
+          "name": "workload-statefulset-privileged-latest"
+        },
+        "spec": {
+          "template": {
+            "spec": {
+              "containers": [
+                {
+                  "name": "app",
+                  "image": "nginx:latest"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "minimized_yaml": "apiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  name: workload-statefulset-privileged-latest\nspec:\n  template:\n    spec:\n      containers:\n      - name: app\n        image: nginx:latest\n",
+      "shrink_steps": 5,
+      "cache_calls": 12,
+      "legacy_decision": "deny",
+      "cel_decision": "allow",
+      "legacy_statuses": [
+        "fail"
+      ],
+      "cel_statuses": [
+        "pass"
+      ],
+      "legacy_messages": [
+        "Liveness and readiness probes cannot be the same."
+      ],
+      "cel_messages": [
+        "success"
+      ],
+      "legacy_raw": [
+        {
+          "result": "fail",
+          "rule": "validate-probes",
+          "policy": "validate-probes",
+          "message": "Liveness and readiness probes cannot be the same."
+        }
+      ],
+      "cel_raw": [
+        {
+          "result": "pass",
+          "rule": "validation",
+          "policy": "validate-probes",
+          "message": "success"
+        }
+      ],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "Liveness and readiness probes cannot be the same."
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "Liveness and readiness probes cannot be the same."
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [
+              "pass"
+            ],
+            "messages": [
+              "success"
+            ]
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d13-validate-probes-workload-statefulset-privileged-latest",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy JMESPath treats two absent probes as equal (readinessProbe == livenessProbe) and denies; CEL uses has() checks so absent probes do not satisfy exists() and the negated validation allows."
+    },
+    {
+      "id": "d14-disallow-privilege-escalation-workload-replicationcontroller-pri",
+      "policy_pair_id": "gs-disallow-privilege-escalation",
+      "policy_name": "disallow-privilege-escalation",
+      "source": "giantswarm-kyverno-policies",
+      "legacy_api_version": "kyverno.io/v1",
+      "cel_api_version": "policies.kyverno.io/v1beta1",
+      "legacy_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ClusterPolicy)",
+      "cel_source_path": "giantswarm/kyverno-policies@main:helm/kyverno-policies/charts/kyverno-policies/templates (policyType=ValidatingPolicy)",
+      "candidate_resource": "workload-replicationcontroller-privileged-latest",
+      "categories": [
+        "boundary_values",
+        "workload_kinds"
+      ],
+      "trigger_paths": [],
+      "cited": "",
+      "minimized_resource": {
+        "apiVersion": "v1",
+        "kind": "ReplicationController",
+        "metadata": {
+          "name": "workload-replicationcontroller-privileged-latest"
+        }
+      },
+      "minimized_yaml": "apiVersion: v1\nkind: ReplicationController\nmetadata:\n  name: workload-replicationcontroller-privileged-latest\n",
+      "shrink_steps": 1,
+      "cache_calls": 4,
+      "legacy_decision": "deny",
+      "cel_decision": "allow",
+      "legacy_statuses": [
+        "fail"
+      ],
+      "cel_statuses": [],
+      "legacy_messages": [
+        "validation error: Privilege escalation is disallowed. The fields spec.containers[*].securityContext.allowPrivilegeEscalation, spec.initContainers[*].securityContext.allowPrivilegeEscalation, and spec.ephemeralContainers[*].securityContext.allowPrivilegeEscalation must be set to `false`. rule autogen-privilege-escalation failed at path /spec/"
+      ],
+      "cel_messages": [],
+      "legacy_raw": [
+        {
+          "result": "fail",
+          "rule": "autogen-privilege-escalation",
+          "policy": "disallow-privilege-escalation",
+          "message": "validation error: Privilege escalation is disallowed. The fields spec.containers[*].securityContext.allowPrivilegeEscalation, spec.initContainers[*].securityContext.allowPrivilegeEscalation, and spec.ephemeralContainers[*].securityContext.allowPrivilegeEscalation must be set to `false`. rule autogen"
+        }
+      ],
+      "cel_raw": [],
+      "repeats_per_cli": 2,
+      "repetitions": {
+        "legacy": [
+          {
+            "run": 1,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "validation error: Privilege escalation is disallowed. The fields spec.containers[*].securityContext.allowPrivilegeEscalation, spec.initContainers[*].securityContext.allowPrivilegeEscalation, and spec.ephemeralContainers[*].securityContext.allowPrivilegeEscalation must be set to `false`. rule autogen-privilege-escalation failed at path /spec/"
+            ]
+          },
+          {
+            "run": 2,
+            "decision": "deny",
+            "statuses": [
+              "fail"
+            ],
+            "messages": [
+              "validation error: Privilege escalation is disallowed. The fields spec.containers[*].securityContext.allowPrivilegeEscalation, spec.initContainers[*].securityContext.allowPrivilegeEscalation, and spec.ephemeralContainers[*].securityContext.allowPrivilegeEscalation must be set to `false`. rule autogen-privilege-escalation failed at path /spec/"
+            ]
+          }
+        ],
+        "cel": [
+          {
+            "run": 1,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          },
+          {
+            "run": 2,
+            "decision": "allow",
+            "statuses": [],
+            "messages": []
+          }
+        ]
+      },
+      "repetitions_consistent": true,
+      "case_dir": "cases/d14-disallow-privilege-escalation-workload-replicationcontroller-pri",
+      "kyverno_test": {
+        "legacy_passed": true,
+        "cel_passed": true
+      },
+      "root_cause": "Legacy Kyverno autogen covers ReplicationController while the CEL ValidatingPolicy autogen/matchConstraints for this pair do not, so legacy denies and CEL allows ReplicationController resources."
+    }
+  ]
+}

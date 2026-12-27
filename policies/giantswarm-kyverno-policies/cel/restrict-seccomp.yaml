@@ -1,0 +1,52 @@
+apiVersion: policies.kyverno.io/v1beta1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-seccomp
+  annotations:
+    policies.kyverno.io/title: Restrict Seccomp
+    policies.kyverno.io/category: Pod Security Standards (Baseline)
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/subject: Pod
+    kyverno.io/kyverno-version: v1.19.2
+    kyverno.io/kubernetes-version: '>=1.25.0-0'
+    policies.kyverno.io/description: The seccomp profile must not be explicitly set to Unconfined. This
+      policy, requiring Kubernetes v1.19 or later, ensures that seccomp is unset or set to `RuntimeDefault`
+      or `Localhost`.
+  labels:
+    app.kubernetes.io/component: kyverno
+    app.kubernetes.io/instance: gs
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kyverno-policies
+    app.kubernetes.io/part-of: kyverno-policies
+    app.kubernetes.io/version: 3.9.2
+    helm.sh/chart: kyverno-policies-3.9.2
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: "(!has(object.spec.securityContext) || \n !has(object.spec.securityContext.seccompProfile)\
+      \ || \n !has(object.spec.securityContext.seccompProfile.type) || \n object.spec.securityContext.seccompProfile.type\
+      \ in ['RuntimeDefault', 'Localhost']) &&\n(!has(object.spec.containers) || object.spec.containers.all(c,\
+      \ \n  !has(c.securityContext) || \n  !has(c.securityContext.seccompProfile) || \n  !has(c.securityContext.seccompProfile.type)\
+      \ || \n  c.securityContext.seccompProfile.type in ['RuntimeDefault', 'Localhost'])) &&\n(!has(object.spec.initContainers)\
+      \ || object.spec.initContainers.all(c, \n  !has(c.securityContext) || \n  !has(c.securityContext.seccompProfile)\
+      \ || \n  !has(c.securityContext.seccompProfile.type) || \n  c.securityContext.seccompProfile.type\
+      \ in ['RuntimeDefault', 'Localhost'])) &&\n(!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(c,\
+      \ \n  !has(c.securityContext) || \n  !has(c.securityContext.seccompProfile) || \n  !has(c.securityContext.seccompProfile.type)\
+      \ || \n  c.securityContext.seccompProfile.type in ['RuntimeDefault', 'Localhost']))"
+    message: Use of custom Seccomp profiles is disallowed. The fields spec.securityContext.seccompProfile.type,
+      spec.containers[*].securityContext.seccompProfile.type, spec.initContainers[*].securityContext.seccompProfile.type,
+      and spec.ephemeralContainers[*].securityContext.seccompProfile.type must be unset or set to `RuntimeDefault`
+      or `Localhost`.
+  validationActions:
+  - Audit

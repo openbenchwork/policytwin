@@ -1,0 +1,15 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d05-ensure-readonly-hostpath-hostpath-docker-sock-legacy
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: ensure-readonly-hostpath
+  rule: ensure-hostpaths-readonly
+  resources:
+  - hostpath-docker-sock
+  kind: Pod
+  result: pass

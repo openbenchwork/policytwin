@@ -1,0 +1,15 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d07-disallow-capabilities-strict-workload-replicationcontroller-miss-cel
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: disallow-capabilities-strict
+  rule: validation
+  resources:
+  - workload-replicationcontroller-missing-probes
+  kind: ReplicationController
+  result: pass

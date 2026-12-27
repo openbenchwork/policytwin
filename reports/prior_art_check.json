@@ -1,0 +1,18 @@
+{
+  "equivalent_tool_found": false,
+  "checked": [
+    {
+      "surface": "Kyverno CLI 1.19.2/1.20.0 commands (version, apply, test)",
+      "finding": "kyverno test evaluates hand-written expectations; kyverno apply evaluates one policy file against resources. Neither generates boundary resources nor diffs legacy vs CEL forms, and 1.20 rejects legacy ClusterPolicy."
+    },
+    {
+      "surface": "kyverno/policies release-1.19 and main repositories",
+      "finding": "Policies include .kyverno-test cases and chainsaw tests, but no equivalent differential generator comparing legacy and ValidatingPolicy decisions."
+    },
+    {
+      "surface": "Proposal prior art: Giant Swarm PR #505, Hexabase CEL failurePolicy Ignore post, Kyverno #18047, homelab shadow run PR #269",
+      "finding": "Prior art is manual migration/audit or hand-written tests; PR #269 was reported as no real differences in 36h but was unreachable (404) during proposal research. No bundled equivalence tool identified."
+    }
+  ],
+  "conclusion": "Within this bounded search no Kyverno-shipped equivalent differential tool was found; kyverno test is complementary (it runs cases, policytwin generates them)."
+}

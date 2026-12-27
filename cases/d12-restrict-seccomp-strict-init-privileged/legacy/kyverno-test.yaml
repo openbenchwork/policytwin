@@ -1,0 +1,15 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d12-restrict-seccomp-strict-init-privileged-legacy
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: restrict-seccomp-strict
+  rule: check-seccomp-strict
+  resources:
+  - init-privileged
+  kind: Pod
+  result: fail

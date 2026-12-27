@@ -1,0 +1,173 @@
+{
+  "apparmor": {
+    "policy_pair_id": "gs-restrict-apparmor-profiles",
+    "policy_name": "restrict-apparmor-profiles",
+    "source": "giantswarm-kyverno-policies",
+    "note": "Giant Swarm kyverno-policies PR #505 known gap: CEL compares 'localhost/*' literally.",
+    "resource": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "apparmor-localhost-probe",
+        "annotations": {
+          "container.apparmor.security.beta.kubernetes.io/app": "localhost/foo"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "nginx:1.25"
+          }
+        ]
+      }
+    },
+    "repetitions_per_cli": 2,
+    "legacy": {
+      "decision": "allow",
+      "statuses": [
+        "pass"
+      ],
+      "messages": [
+        "validation rule 'app-armor' passed."
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "decision": "allow",
+          "statuses": [
+            "pass"
+          ]
+        },
+        {
+          "run": 2,
+          "decision": "allow",
+          "statuses": [
+            "pass"
+          ]
+        }
+      ]
+    },
+    "cel": {
+      "decision": "deny",
+      "statuses": [
+        "fail"
+      ],
+      "messages": [
+        "AppArmor profiles must be restricted. The fields metadata.annotations['container.apparmor.security.beta.kubernetes.io/*'], spec.securityContext.appArmorProfile.type, spec.containers[*].securityContext.appArmorProfile.type, spec.initContainers[*].securityContext.appArmorProfile.type, and spec.ephemeralContainers[*].securityContext.appArmorProfile.type must be unset or set to allowed values."
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "decision": "deny",
+          "statuses": [
+            "fail"
+          ]
+        },
+        {
+          "run": 2,
+          "decision": "deny",
+          "statuses": [
+            "fail"
+          ]
+        }
+      ]
+    },
+    "repetitions_consistent": true,
+    "reproduced": true,
+    "observed": "legacy=allow cel=deny cel_statuses=['fail']"
+  },
+  "missing_field": {
+    "policy_pair_id": "kp-ensure-readonly-hostpath",
+    "policy_name": "ensure-readonly-hostpath",
+    "source": "kyverno-policies",
+    "note": "CEL validation reads container.volumeMounts without optional access; legacy passes.",
+    "resource": {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "missing-volume-mounts-probe"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "nginx:1.25"
+          }
+        ],
+        "volumes": [
+          {
+            "name": "hostpath",
+            "hostPath": {
+              "path": "/tmp"
+            }
+          }
+        ]
+      }
+    },
+    "repetitions_per_cli": 2,
+    "legacy": {
+      "decision": "allow",
+      "statuses": [
+        "pass"
+      ],
+      "messages": [
+        "rule passed"
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "decision": "allow",
+          "statuses": [
+            "pass"
+          ]
+        },
+        {
+          "run": 2,
+          "decision": "allow",
+          "statuses": [
+            "pass"
+          ]
+        }
+      ]
+    },
+    "cel": {
+      "decision": "error",
+      "statuses": [
+        "error"
+      ],
+      "messages": [
+        "error: no such key: volumeMounts"
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "decision": "error",
+          "statuses": [
+            "error"
+          ]
+        },
+        {
+          "run": 2,
+          "decision": "error",
+          "statuses": [
+            "error"
+          ]
+        }
+      ]
+    },
+    "repetitions_consistent": true,
+    "reproduced": true,
+    "observed": "legacy=allow cel=error cel_statuses=['error']"
+  },
+  "additional_offline_namespace_observation": {
+    "policy_pair_id": "kp-disallow-default-namespace",
+    "note": "Offline CLI has no namespaceObject, so the CEL form errors on every resource; this is a CLI-vs-admission environment difference and is NOT counted as a policy-logic difference.",
+    "legacy_decision": "deny",
+    "cel_decision": "error",
+    "cel_messages": [
+      "error: no such key: metadata"
+    ],
+    "reproduced": true
+  }
+}

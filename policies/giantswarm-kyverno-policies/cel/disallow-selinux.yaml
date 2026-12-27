@@ -1,0 +1,60 @@
+apiVersion: policies.kyverno.io/v1beta1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-selinux
+  annotations:
+    policies.kyverno.io/title: Disallow SELinux
+    policies.kyverno.io/category: Pod Security Standards (Baseline)
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/subject: Pod
+    kyverno.io/kyverno-version: v1.19.2
+    kyverno.io/kubernetes-version: '>=1.25.0-0'
+    policies.kyverno.io/description: Setting custom SELinux options may be used to bypass discretionary
+      access control and should not be allowed. This policy ensures SELinux options are restricted.
+  labels:
+    app.kubernetes.io/component: kyverno
+    app.kubernetes.io/instance: gs
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kyverno-policies
+    app.kubernetes.io/part-of: kyverno-policies
+    app.kubernetes.io/version: 3.9.2
+    helm.sh/chart: kyverno-policies-3.9.2
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: "(!has(object.spec.securityContext) || \n !has(object.spec.securityContext.seLinuxOptions)\
+      \ || \n (!has(object.spec.securityContext.seLinuxOptions.type) || object.spec.securityContext.seLinuxOptions.type\
+      \ in ['', 'container_t', 'container_init_t', 'container_kvm_t', 'container_engine_t']) &&\n (!has(object.spec.securityContext.seLinuxOptions.user)\
+      \ || object.spec.securityContext.seLinuxOptions.user == '') &&\n (!has(object.spec.securityContext.seLinuxOptions.role)\
+      \ || object.spec.securityContext.seLinuxOptions.role == '')) &&\n(!has(object.spec.containers) ||\
+      \ object.spec.containers.all(c, \n  !has(c.securityContext) || \n  !has(c.securityContext.seLinuxOptions)\
+      \ || \n  (!has(c.securityContext.seLinuxOptions.type) || c.securityContext.seLinuxOptions.type in\
+      \ ['', 'container_t', 'container_init_t', 'container_kvm_t', 'container_engine_t']) &&\n  (!has(c.securityContext.seLinuxOptions.user)\
+      \ || c.securityContext.seLinuxOptions.user == '') &&\n  (!has(c.securityContext.seLinuxOptions.role)\
+      \ || c.securityContext.seLinuxOptions.role == ''))) &&\n(!has(object.spec.initContainers) || object.spec.initContainers.all(c,\
+      \ \n  !has(c.securityContext) || \n  !has(c.securityContext.seLinuxOptions) || \n  (!has(c.securityContext.seLinuxOptions.type)\
+      \ || c.securityContext.seLinuxOptions.type in ['', 'container_t', 'container_init_t', 'container_kvm_t',\
+      \ 'container_engine_t']) &&\n  (!has(c.securityContext.seLinuxOptions.user) || c.securityContext.seLinuxOptions.user\
+      \ == '') &&\n  (!has(c.securityContext.seLinuxOptions.role) || c.securityContext.seLinuxOptions.role\
+      \ == ''))) &&\n(!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(c,\
+      \ \n  !has(c.securityContext) || \n  !has(c.securityContext.seLinuxOptions) || \n  (!has(c.securityContext.seLinuxOptions.type)\
+      \ || c.securityContext.seLinuxOptions.type in ['', 'container_t', 'container_init_t', 'container_kvm_t',\
+      \ 'container_engine_t']) &&\n  (!has(c.securityContext.seLinuxOptions.user) || c.securityContext.seLinuxOptions.user\
+      \ == '') &&\n  (!has(c.securityContext.seLinuxOptions.role) || c.securityContext.seLinuxOptions.role\
+      \ == '')))"
+    message: Setting custom SELinux options is disallowed. The fields spec.securityContext.seLinuxOptions,
+      spec.containers[*].securityContext.seLinuxOptions, spec.initContainers[*].securityContext.seLinuxOptions,
+      and spec.ephemeralContainers[*].securityContext.seLinuxOptions must be unset or restricted.
+  validationActions:
+  - Audit

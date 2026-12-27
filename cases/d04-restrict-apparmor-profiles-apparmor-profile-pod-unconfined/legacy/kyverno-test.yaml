@@ -1,0 +1,15 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d04-restrict-apparmor-profiles-apparmor-profile-pod-unconfined-legacy
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: restrict-apparmor-profiles
+  rule: app-armor
+  resources:
+  - apparmor-profile-pod-unconfined
+  kind: Pod
+  result: pass

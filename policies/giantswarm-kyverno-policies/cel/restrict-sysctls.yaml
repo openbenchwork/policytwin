@@ -1,0 +1,44 @@
+apiVersion: policies.kyverno.io/v1beta1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-sysctls
+  annotations:
+    policies.kyverno.io/title: Restrict Sysctls
+    policies.kyverno.io/category: Pod Security Standards (Baseline)
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/subject: Pod
+    kyverno.io/kyverno-version: v1.19.2
+    kyverno.io/kubernetes-version: '>=1.25.0-0'
+    policies.kyverno.io/description: Sysctls can disable security mechanisms or affect all containers
+      on a host and should be restricted. This policy ensures only safe sysctls are allowed.
+  labels:
+    app.kubernetes.io/component: kyverno
+    app.kubernetes.io/instance: gs
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kyverno-policies
+    app.kubernetes.io/part-of: kyverno-policies
+    app.kubernetes.io/version: 3.9.2
+    helm.sh/chart: kyverno-policies-3.9.2
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: '!has(object.spec.securityContext) ||  !has(object.spec.securityContext.sysctls) ||  object.spec.securityContext.sysctls.all(s,
+      s.name in [''kernel.shm_rmid_forced'', ''net.ipv4.ip_local_port_range'', ''net.ipv4.tcp_syncookies'',
+      ''net.ipv4.ping_group_range'', ''net.ipv4.ip_unprivileged_port_start'', ''net.ipv4.ip_local_reserved_ports'',
+      ''net.ipv4.tcp_keepalive_time'', ''net.ipv4.tcp_fin_timeout'', ''net.ipv4.tcp_keepalive_intvl'',
+      ''net.ipv4.tcp_keepalive_probes''])'
+    message: Sysctls must be restricted to safe values. The field spec.securityContext.sysctls[*].name
+      must be one of the allowed safe sysctls.
+  validationActions:
+  - Audit

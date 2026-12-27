@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: Sync Python environment (frozen lockfile)
+        run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Offline/unit tests (no Kyverno binaries required)
+        run: uv run pytest -m "not live"
+      - name: Build package
+        run: uv build
+
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: Sync Python environment (frozen lockfile)
+        run: uv sync --frozen
+      - name: Download and verify pinned Kyverno CLIs
+        run: uv run python experiments/setup_clis.py
+      - name: Live tests (real pinned Kyverno CLIs, all tests)
+        run: uv run pytest
+      - name: Gate check (writes reports/gate.json, recomputes live evidence)
+        run: uv run python experiments/check_gate.py
+      - name: Verify checked-in gate.json is fresh
+        run: git diff --exit-code -- reports/gate.json
+      - name: Build package
+        run: uv build

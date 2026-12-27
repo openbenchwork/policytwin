@@ -1,0 +1,15 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d03-restrict-apparmor-profiles-apparmor-profile-container-unconfined-cel
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: restrict-apparmor-profiles
+  rule: validation
+  resources:
+  - apparmor-profile-container-unconfined
+  kind: Pod
+  result: fail

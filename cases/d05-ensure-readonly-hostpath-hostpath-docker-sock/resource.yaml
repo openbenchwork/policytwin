@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-docker-sock
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25
+  volumes:
+  - name: docker
+    hostPath: {}

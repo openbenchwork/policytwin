@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "mode": "local-offline",
+  "tools": {
+    "legacy": {
+      "name": "kyverno-cli",
+      "role": "legacy",
+      "version": "1.19.2",
+      "binary": ".runtime/bin/k119/kyverno",
+      "binary_sha256": "dd492a230e3f7c68235efbf925932cdb34cefbabbd4436d932c3287d9450eea8",
+      "download_url": "https://github.com/kyverno/kyverno/releases/download/v1.19.2/kyverno-cli_v1.19.2_linux_x86_64.tar.gz",
+      "archive_sha256": "357eaf1df8bc24ddd5a73979fadeaae6a032e8710f11af264229756e4956bf4a",
+      "archive_sha256_verified": true,
+      "version_output": "Version: 1.19.2\nTime: 2026-10-20T22:13:49Z\nGit commit ID: e63308f1e16c05cd009ac4864be6ec25c66b49be"
+    },
+    "cel": {
+      "name": "kyverno-cli",
+      "role": "cel",
+      "version": "1.20.0",
+      "binary": ".runtime/bin/k120/kyverno",
+      "binary_sha256": "26054ccd42f4f1ed0b0cc3187c0907148884f2f30b93e69849a782e6714ef488",
+      "download_url": "https://github.com/kyverno/kyverno/releases/download/v1.20.0/kyverno-cli_v1.20.0_linux_x86_64.tar.gz",
+      "archive_sha256": "06b8f3ca7b5626473be8fb4d343ad54ab84e317142766f72420e7d44b80942e2",
+      "archive_sha256_verified": true,
+      "version_output": "Version: v1.20.0\nTime: 2026-11-11T12:42:56Z\nGit commit ID: f666af06e9bd310c7e730f1523c0430e90371a89"
+    }
+  }
+}

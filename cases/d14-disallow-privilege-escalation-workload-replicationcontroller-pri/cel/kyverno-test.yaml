@@ -1,0 +1,15 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: d14-disallow-privilege-escalation-workload-replicationcontroller-pri-cel
+policies:
+- policy.yaml
+resources:
+- ../resource.yaml
+results:
+- policy: disallow-privilege-escalation
+  rule: validation
+  resources:
+  - workload-replicationcontroller-privileged-latest
+  kind: ReplicationController
+  result: pass
